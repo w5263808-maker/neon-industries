@@ -1,6 +1,6 @@
 # NEON INDUSTRIES
 
-Сайт Minecraft-сервера **NEON INDUSTRIES** — Create Technology • Cyberpunk • Survival.
+Сайт Minecraft-сервера **NEON INDUSTRIES**.
 Minecraft 1.21.1, NeoForge, Create + Chromeware, modded survival.
 
 ## Ссылки
