@@ -356,20 +356,6 @@
   footer { padding: 26px 20px 30px; margin-top: 8px; color: var(--muted); font-size: .85rem; }
 
 
-  #boot {
-    position: fixed; inset: 0; z-index: 100; background: var(--bg);
-    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px;
-    transition: opacity .35s ease, visibility .35s;
-  }
-  #boot.done { opacity: 0; visibility: hidden; }
-  #boot .boot-title { font-size: 1.3rem; font-weight: 800; letter-spacing: 2px; }
-  #boot .boot-bar { width: 220px; height: 2px; background: var(--edge); overflow: hidden; border-radius: 2px; }
-  #boot .boot-fill { height: 100%; width: 0; background: var(--accent); transition: width .3s ease; }
-  #boot .boot-status {
-    color: var(--muted); font-size: .85rem; min-height: 1.4em;
-    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  }
-
 
   #wipe {
     position: fixed; inset: 0; z-index: 200; background: var(--bg);
@@ -401,13 +387,6 @@
 <script>try{if(sessionStorage.getItem('wipe'))document.documentElement.classList.add('arriving')}catch(e){}</script>
 </head>
 <body data-view="menu">
-
-<div id="boot" role="status" aria-live="polite">
-  <div class="boot-title">NEON INDUSTRIES</div>
-  <div class="boot-bar"><div class="boot-fill" id="boot-fill"></div></div>
-  <div class="boot-status" id="boot-status">Проверка соединения</div>
-</div>
-<noscript><style>#boot{display:none}</style></noscript>
 
 <div id="wipe" aria-hidden="true"></div>
 
@@ -857,42 +836,12 @@
     } catch (e) {}
     function end() { html.classList.remove('arriving'); wipe.style.cssText = ''; }
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { end(); return; }
-    var boot = document.getElementById('boot');
-    if (boot) boot.remove();
     wipe.getBoundingClientRect();
     requestAnimationFrame(function () {
       wipe.style.transition = 'clip-path .7s ease-out';
       wipe.style.clipPath = 'circle(0px at ' + pos[0] + 'px ' + pos[1] + 'px)';
       setTimeout(end, 760);
     });
-  })();
-
-  (function () {
-    var boot = document.getElementById('boot');
-    if (!boot) return;
-    var fill = document.getElementById('boot-fill');
-    var status = document.getElementById('boot-status');
-    function close() { boot.classList.add('done'); setTimeout(function () { boot.remove(); }, 450); }
-
-    var seen = false;
-    try { seen = sessionStorage.getItem('boot-seen') === '1'; } catch (e) {}
-    if (seen || window.matchMedia('(prefers-reduced-motion: reduce)').matches) { boot.remove(); return; }
-    try { sessionStorage.setItem('boot-seen', '1'); } catch (e) {}
-
-    var steps = [
-      ['Проверка соединения', 33],
-      ['Загрузка данных сервера', 66],
-      ['Готово', 100]
-    ];
-    var i = 0;
-    function next() {
-      if (i >= steps.length) { setTimeout(close, 250); return; }
-      status.textContent = steps[i][0];
-      fill.style.width = steps[i][1] + '%';
-      i++;
-      setTimeout(next, i === steps.length ? 350 : 450);
-    }
-    next();
   })();
 
   (function () {
