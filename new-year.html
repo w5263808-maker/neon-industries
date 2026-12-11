@@ -689,6 +689,18 @@
     font-size: .85rem;
   }
 
+  /* Comfortable tap targets on phones */
+  @media (max-width: 480px) {
+    .btn { padding: 12px 18px; }
+    .tab-btn { padding: 12px 18px; }
+    .close-btn { width: 44px; height: 44px; }
+    .switch { width: 56px; height: 30px; }
+    .switch .knob { width: 24px; height: 24px; }
+    .switch[aria-checked="true"] .knob { transform: translateX(26px); }
+    /* invisible hit-area padding so the toggle is easy to tap */
+    .switch::after { content: ""; position: absolute; inset: -9px; }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .btn, .theme-opt, .settings-btn, .tab-btn { transition: none; }
     .settings, .backdrop { transition: none; }
