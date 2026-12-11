@@ -1,0 +1,29 @@
+# NEON INDUSTRIES
+
+Сайт Minecraft-сервера **NEON INDUSTRIES** — Create Technology • Cyberpunk • Survival.
+Minecraft 1.21.1, NeoForge, Create + Chromeware, modded survival.
+
+## Ссылки
+
+- **Сайт:** https://w5263808-maker.github.io/neon-industries/
+- **Новогодний режим:** https://w5263808-maker.github.io/neon-industries/new-year.html
+- **Короткая ссылка на сайт:** https://is.gd/AzjsKu
+- **Сборка модов (релиз v1.0):** https://github.com/w5263808-maker/neon-industries/releases/tag/v1.0
+- **Discord:** https://discord.gg/xafEGEjS8u
+
+## Структура
+
+- `index.html` — основной сайт (вкладки «Главное», «Моды», «Правила», 4 темы оформления)
+- `new-year.html` — праздничный режим (гирлянда, снег, золотые маркеры)
+- `mods.zip` — сборка модов; в git не коммитится (см. `.gitignore`), выкладывается через GitHub Releases
+
+## Как обновить сайт
+
+1. Отредактируй HTML-файлы локально.
+2. `git add -A && git commit -m "описание" && git push`
+3. GitHub Pages пересоберёт сайт за ~минуту.
+
+## Как выложить новую сборку
+
+1. Создай новый релиз (вкладка Releases → «Draft a new release») и прикрепи `mods.zip`.
+2. Обнови ссылку в кнопке «Скачать сборку» на обеих страницах (или поменяй цель у существующей is.gd-ссылки).
