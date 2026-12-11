@@ -7,7 +7,8 @@ Minecraft 1.21.1, NeoForge, Create + Chromeware, modded survival.
 
 - **Сайт:** https://w5263808-maker.github.io/neon-industries/
 - **Новогодний режим:** https://w5263808-maker.github.io/neon-industries/new-year.html
-- **Короткая ссылка на сайт:** https://is.gd/AzjsKu
+- **Короткая ссылка на сайт:** https://clck.ru/3XbJdf
+- **Короткая ссылка на новогодний режим:** https://clck.ru/3XbJdi
 - **Сборка модов (релиз v1.0):** https://github.com/w5263808-maker/neon-industries/releases/tag/v1.0
 - **Discord:** https://discord.gg/xafEGEjS8u
 
