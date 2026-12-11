@@ -3,64 +3,32 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NEON INDUSTRIES — новогодний режим</title>
+<title>NEON INDUSTRIES · новогодний режим</title>
 <style>
-  /* Theme palettes: neon (default), copper, magenta, day */
-  :root,
-  [data-theme="neon"] {
-    --bg: #0c1016;
-    --panel: #151b24;
-    --edge: #28323e;
-    --text: #e9eff5;
-    --muted: #8d9aab;
-    --accent: #2ee6c8;
-    --accent-deep: #159e88;
-    --on-accent: #052019;
-    --metal: #39434f;
-    --metal-dark: #2b333d;
-    --shadow: rgba(0, 0, 0, .35);
+  :root, [data-theme="neon"] {
+    --bg: #0b0f15; --panel: #141a23; --edge: #26303c; --text: #e8eef4; --muted: #8a97a8;
+    --accent: #2ee6c8; --accent-deep: #159e88; --on-accent: #052019;
   }
   [data-theme="copper"] {
-    --bg: #16100a;
-    --panel: #201810;
-    --edge: #3b2d1d;
-    --text: #f4ecdd;
-    --muted: #b49b7c;
-    --accent: #e0913f;
-    --accent-deep: #a5622a;
-    --on-accent: #241203;
-    --metal: #46392a;
-    --metal-dark: #362b1f;
-    --shadow: rgba(0, 0, 0, .35);
+    --bg: #15100a; --panel: #1f1710; --edge: #3a2c1c; --text: #f3ebdc; --muted: #b29a7b;
+    --accent: #e0913f; --accent-deep: #a5622a; --on-accent: #241203;
   }
   [data-theme="magenta"] {
-    --bg: #130a17;
-    --panel: #1d1123;
-    --edge: #372141;
-    --text: #f4e9f8;
-    --muted: #ab90b8;
-    --accent: #d95ae0;
-    --accent-deep: #9d34a6;
-    --on-accent: #230623;
-    --metal: #413049;
-    --metal-dark: #322439;
-    --shadow: rgba(0, 0, 0, .35);
+    --bg: #120a16; --panel: #1c1122; --edge: #36203f; --text: #f3e8f7; --muted: #aa8fb7;
+    --accent: #d95ae0; --accent-deep: #9d34a6; --on-accent: #230623;
   }
   [data-theme="day"] {
-    --bg: #edf1ef;
-    --panel: #ffffff;
-    --edge: #ccd6d1;
-    --text: #1c242b;
-    --muted: #5b6870;
-    --accent: #12b39a;
-    --accent-deep: #0b8271;
-    --on-accent: #ffffff;
-    --metal: #b9c4bf;
-    --metal-dark: #a4b0aa;
-    --shadow: rgba(50, 65, 60, .18);
+    --bg: #edf1ef; --panel: #ffffff; --edge: #cfd8d4; --text: #1c242b; --muted: #5b6870;
+    --accent: #12b39a; --accent-deep: #0b8271; --on-accent: #ffffff;
+  }
+  
+  html[data-theme] {
+    --bg: #070b13; --panel: #0f1624; --edge: #22304a; --text: #eaf1fb; --muted: #92a4c2;
+    --accent: #2ee6c8; --accent-deep: #159e88; --on-accent: #052019;
   }
 
-  * { margin: 0; padding: 0; box-sizing: border-box; }
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 
   body {
     background: var(--bg);
@@ -68,752 +36,382 @@
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     line-height: 1.6;
     min-height: 100vh;
+    min-height: 100dvh;
     display: flex;
     flex-direction: column;
   }
 
-  .wrap {
-    width: 100%;
-    max-width: 680px;
-    margin: 0 auto;
-    padding: 0 20px;
-  }
-
-  /* Industrial strip: checkered neon top over dark metal */
-  .strip-accent {
-    height: 14px;
-    background: repeating-linear-gradient(90deg,
-      var(--accent) 0 10px,
-      var(--accent-deep) 10px 20px);
-  }
-  .strip-metal {
-    height: 20px;
-    background: repeating-linear-gradient(90deg,
-      var(--metal) 0 14px,
-      var(--metal-dark) 14px 28px);
-  }
-
-  header {
-    padding: 40px 0 28px;
-    text-align: center;
-  }
-
-  header h1 {
-    font-size: 2.4rem;
-    font-weight: 800;
-    letter-spacing: 1px;
-  }
-
-  header p {
-    color: var(--muted);
-    margin-top: 6px;
-  }
-
-  /* Settings drawer */
-  .settings-btn {
-    position: fixed;
-    top: 44px;
-    right: 20px;
-    z-index: 40;
-    width: 42px;
-    height: 42px;
-    background: var(--panel);
-    color: var(--text);
-    border: 2px solid var(--edge);
-    border-radius: 6px;
-    box-shadow: 0 3px 0 var(--shadow);
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: transform .08s, box-shadow .08s;
-  }
-
-  .settings-btn:hover { filter: brightness(1.08); }
-
-  .settings-btn:active {
-    transform: translateY(2px);
-    box-shadow: 0 1px 0 var(--shadow);
-  }
-
-  .settings-btn:focus-visible,
-  .theme-opt:focus-visible,
-  .close-btn:focus-visible {
-    outline: 3px solid var(--text);
-    outline-offset: 2px;
-  }
-
-  .settings-btn svg { width: 20px; height: 20px; }
-
-  .backdrop {
+  #bg {
     position: fixed;
     inset: 0;
-    background: rgba(0, 0, 0, .45);
-    z-index: 45;
-    opacity: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
     pointer-events: none;
-    transition: opacity .15s;
   }
 
-  .backdrop.show {
-    opacity: 1;
-    pointer-events: auto;
+  header, main, footer { position: relative; z-index: 1; }
+
+  .wrap { width: 100%; max-width: 720px; margin: 0 auto; padding: 0 20px; }
+
+  header.wrap { padding-top: 22px; padding-bottom: 6px; min-height: 64px; display: flex; align-items: center; }
+  body[data-view="menu"] header.wrap { max-width: 1080px; }
+  body[data-view="site"] header.wrap { margin-bottom: 14px; }
+
+  .logo {
+    display: flex; align-items: center; background: none; border: none; color: var(--text);
+    font: inherit; font-weight: 800; font-size: 1rem; letter-spacing: 2px;
+    padding: 8px 0; cursor: pointer; transition: color .15s;
   }
+  .logo:hover { color: var(--accent); }
+  .logo:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+  body[data-view="site"] .logo::before {
+    content: "←"; margin-right: 12px; color: var(--muted); font-weight: 400; letter-spacing: 0;
+  }
+
+  #menu-view { position: relative; z-index: 1; flex: 1; display: flex; align-items: center; }
+  #menu-view[hidden], #site[hidden] { display: none; }
+
+  .menu-inner {
+    width: 100%; max-width: 1080px; margin: 0 auto; padding: 24px 20px 56px;
+    display: grid; grid-template-columns: 1.3fr .8fr; gap: 56px; align-items: center;
+  }
+
+  .hero-kicker { color: var(--muted); font-size: .85rem; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 14px; }
+
+  .hero-title {
+    font-size: clamp(2.1rem, 6.6vw, 4.9rem); font-weight: 900; line-height: .95;
+    letter-spacing: -1px; text-transform: uppercase;
+  }
+  .hero-title span { display: block; }
+  .hero-title .line2 { color: transparent; -webkit-text-stroke: 1.5px var(--accent); }
+
+  .hero-sub { color: var(--muted); margin-top: 16px; }
+
+  .menu-list { list-style: none; margin-top: 34px; border-top: 1px solid var(--edge); max-width: 520px; }
+  .menu-list li { border-bottom: 1px solid var(--edge); }
+
+  .menu-item {
+    display: flex; align-items: baseline; gap: 18px; width: 100%;
+    padding: 13px 4px; background: none; border: none; color: var(--text);
+    font: inherit; font-size: 1.5rem; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase;
+    text-align: left; text-decoration: none; cursor: pointer;
+    transition: color .15s, padding-left .2s ease;
+  }
+  .menu-item .num { font-size: .8rem; font-weight: 600; letter-spacing: 1px; color: var(--muted); width: 2ch; font-variant-numeric: tabular-nums; }
+  .menu-item::after { content: "→"; margin-left: auto; opacity: 0; transform: translateX(-8px); transition: opacity .2s, transform .2s; color: var(--accent); }
+  .menu-item.ext::after { content: "↗"; }
+  .menu-item:focus-visible { color: var(--accent); padding-left: 14px; outline: none; }
+  .menu-item:focus-visible::after { opacity: 1; transform: none; }
+  .menu-item:active { color: var(--accent); }
+  @media (hover: hover) {
+    .menu-item:hover { color: var(--accent); padding-left: 14px; }
+    .menu-item:hover::after { opacity: 1; transform: none; }
+  }
+
+  .play {
+    background: var(--panel);
+    background: color-mix(in srgb, var(--panel) 84%, transparent);
+    border: 1px solid var(--edge);
+    border: 1px solid color-mix(in srgb, var(--edge) 80%, transparent);
+    border-radius: 12px; padding: 24px;
+  }
+  .play-label { color: var(--muted); font-size: .8rem; letter-spacing: 2px; text-transform: uppercase; }
+  .play-ip {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    margin: 8px 0 18px; padding-bottom: 18px; border-bottom: 1px solid var(--edge);
+  }
+  .play-ip .menu-ip { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 1rem; word-break: break-all; }
+  .play .info-row { padding: 8px 0; }
+  .play .info-row:last-of-type { border-bottom: none; }
+
+  .btn-big {
+    display: block; width: 100%; margin-top: 18px; text-align: center;
+    background: var(--accent); color: var(--on-accent); text-decoration: none;
+    font-weight: 800; font-size: 1rem; letter-spacing: 1.5px; text-transform: uppercase;
+    padding: 15px 20px;
+    clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px));
+    transition: filter .15s;
+  }
+  .btn-big:hover { filter: brightness(1.1); }
+  .btn-big:focus-visible { outline: 2px solid var(--text); outline-offset: -4px; }
+
+  #menu-view:not([hidden]) .hero-kicker,
+  #menu-view:not([hidden]) .hero-title,
+  #menu-view:not([hidden]) .hero-sub,
+  #menu-view:not([hidden]) .play { animation: rise .55s ease both; }
+  #menu-view:not([hidden]) .hero-title { animation-delay: .05s; }
+  #menu-view:not([hidden]) .hero-sub { animation-delay: .1s; }
+  #menu-view:not([hidden]) .menu-list li { animation: rise .5s ease both; animation-delay: calc(.15s + var(--i) * .06s); }
+  #menu-view:not([hidden]) .play { animation-delay: .3s; }
+  @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+  @media (max-width: 820px) {
+    .menu-inner { grid-template-columns: 1fr; gap: 32px; padding-top: 8px; }
+    .menu-item { font-size: 1.25rem; }
+  }
+  @media (max-width: 360px) {
+    .card { padding: 18px 14px; }
+    .menu-item { font-size: 1.1rem; gap: 12px; }
+    .play { padding: 18px; }
+  }
+
+
+  .settings-btn {
+    position: fixed; top: 20px; right: 20px; z-index: 40;
+    width: 40px; height: 40px;
+    background: var(--panel); color: var(--text);
+    border: 1px solid var(--edge); border-radius: 8px;
+    cursor: pointer; display: flex; align-items: center; justify-content: center;
+    transition: border-color .15s;
+  }
+  .settings-btn:hover { border-color: var(--accent); }
+  .settings-btn svg { width: 19px; height: 19px; }
+
+  .settings-btn:focus-visible, .theme-opt:focus-visible, .close-btn:focus-visible,
+  .tab-btn:focus-visible, .btn:focus-visible, .switch:focus-visible {
+    outline: 2px solid var(--accent); outline-offset: 2px;
+  }
+
+  .backdrop {
+    position: fixed; inset: 0; background: rgba(0,0,0,.45); z-index: 45;
+    opacity: 0; pointer-events: none; transition: opacity .15s;
+  }
+  .backdrop.show { opacity: 1; pointer-events: auto; }
 
   .settings {
-    position: fixed;
-    top: 0;
-    right: 0;
-    height: 100%;
-    width: 320px;
-    max-width: 88vw;
-    background: var(--panel);
-    border-left: 2px solid var(--edge);
-    z-index: 50;
-    padding: 20px;
-    overflow-y: auto;
-    transform: translateX(105%);
-    transition: transform .2s ease;
+    position: fixed; top: 0; right: 0; height: 100%;
+    width: 320px; max-width: 88vw;
+    background: var(--panel); border-left: 1px solid var(--edge);
+    z-index: 50; padding: 20px; overflow-y: auto;
+    transform: translateX(105%); transition: transform .2s ease;
   }
-
   .settings.open { transform: translateX(0); }
 
-  .settings-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 20px;
-  }
-
-  .settings-head h2 {
-    font-size: 1.1rem;
-    font-weight: 700;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
-
-  .settings-head h2::before {
-    content: "";
-    width: 12px;
-    height: 12px;
-    background: var(--accent);
-    border-radius: 2px;
-    flex: none;
-  }
+  .settings-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+  .settings-head h2 { font-size: 1.1rem; font-weight: 700; }
 
   .close-btn {
-    width: 32px;
-    height: 32px;
-    background: var(--edge);
-    color: var(--text);
-    border: none;
-    border-radius: 4px;
-    font-size: 1rem;
-    cursor: pointer;
+    width: 32px; height: 32px; background: transparent; color: var(--muted);
+    border: 1px solid var(--edge); border-radius: 8px; font-size: 1rem; cursor: pointer;
   }
+  .close-btn:hover { color: var(--text); }
 
-  .settings-hint {
-    color: var(--muted);
-    font-size: .9rem;
-    margin-bottom: 10px;
-  }
+  .settings-hint { color: var(--muted); font-size: .9rem; margin: 18px 0 10px; }
+  .settings-hint:first-of-type { margin-top: 0; }
 
-  .theme-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-  }
+  .theme-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 
   .theme-opt {
-    background: var(--bg);
-    border: 2px solid var(--edge);
-    border-radius: 6px;
-    padding: 8px;
-    cursor: pointer;
-    text-align: left;
-    font-family: inherit;
-    color: var(--text);
-    transition: transform .08s;
+    background: transparent; border: 1px solid var(--edge); border-radius: 8px;
+    padding: 8px; cursor: pointer; text-align: left; font-family: inherit; color: var(--text);
+    transition: border-color .15s;
   }
+  .theme-opt:hover { border-color: var(--muted); }
+  .theme-opt[aria-pressed="true"] { border-color: var(--accent); }
 
-  .theme-opt:hover { transform: translateY(-2px); }
+  .theme-name { display: block; margin-top: 6px; font-size: .85rem; font-weight: 600; }
 
-  .theme-opt[aria-pressed="true"] {
-    border-color: var(--accent);
-    box-shadow: 0 0 0 2px var(--accent);
-  }
+  .swatch { display: flex; height: 34px; border-radius: 5px; overflow: hidden; }
+  .swatch i { flex: 1; }
 
-  .theme-name {
-    display: block;
-    margin-top: 6px;
-    font-size: .85rem;
-    font-weight: 700;
-  }
-
-  /* Mini theme previews */
-  .mini {
-    display: block;
-    border: 2px solid var(--edge);
-    border-radius: 4px;
-    overflow: hidden;
-    background: var(--m-bg);
-  }
-
-  .mini-neon {
-    --m-bg: #0c1016;
-    --m-text: #e9eff5;
-    --m-muted: #8d9aab;
-    --m-accent: #2ee6c8;
-    --m-deep: #159e88;
-    --m-metal: #39434f;
-    --m-metal-dark: #2b333d;
-  }
-
-  .mini-copper {
-    --m-bg: #16100a;
-    --m-text: #f4ecdd;
-    --m-muted: #b49b7c;
-    --m-accent: #e0913f;
-    --m-deep: #a5622a;
-    --m-metal: #46392a;
-    --m-metal-dark: #362b1f;
-  }
-
-  .mini-magenta {
-    --m-bg: #130a17;
-    --m-text: #f4e9f8;
-    --m-muted: #ab90b8;
-    --m-accent: #d95ae0;
-    --m-deep: #9d34a6;
-    --m-metal: #413049;
-    --m-metal-dark: #322439;
-  }
-
-  .mini-day {
-    --m-bg: #edf1ef;
-    --m-text: #1c242b;
-    --m-muted: #5b6870;
-    --m-accent: #12b39a;
-    --m-deep: #0b8271;
-    --m-metal: #b9c4bf;
-    --m-metal-dark: #a4b0aa;
-  }
-
-  .mini-strip {
-    display: block;
-    height: 8px;
-    background: repeating-linear-gradient(90deg,
-      var(--m-accent) 0 6px,
-      var(--m-deep) 6px 12px);
-  }
-
-  .mini-metal {
-    display: block;
-    height: 6px;
-    background: repeating-linear-gradient(90deg,
-      var(--m-metal) 0 8px,
-      var(--m-metal-dark) 8px 16px);
-  }
-
-  .mini-body { display: block; padding: 8px; }
-
-  .mini-line {
-    display: block;
-    height: 5px;
-    border-radius: 2px;
-    margin-bottom: 5px;
-  }
-
-  .mini-line.t { background: var(--m-text); }
-  .mini-line.m { background: var(--m-muted); }
-
-  .w40 { width: 40%; }
-  .w60 { width: 60%; }
-  .w80 { width: 80%; }
-
-  .mini-btn {
-    display: block;
-    width: 50%;
-    height: 10px;
-    background: var(--m-accent);
-    border-radius: 3px;
-    box-shadow: 0 2px 0 var(--m-deep);
-    margin-top: 8px;
-  }
-
-  /* Settings rows (toggles) */
   .setting-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px;
-    background: var(--bg);
-    border: 2px solid var(--edge);
-    border-radius: 6px;
-    padding: 10px 12px;
+    display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    border: 1px solid var(--edge); border-radius: 8px; padding: 10px 12px;
   }
-
   .setting-desc { font-size: .9rem; }
 
   .switch {
-    width: 48px;
-    height: 26px;
-    flex: none;
-    background: var(--edge);
-    border: none;
-    border-radius: 6px;
-    cursor: pointer;
-    position: relative;
-    transition: background .15s;
+    width: 46px; height: 26px; flex: none; background: var(--edge);
+    border: none; border-radius: 13px; cursor: pointer; position: relative; transition: background .15s;
   }
-
   .switch .knob {
-    position: absolute;
-    top: 3px;
-    left: 3px;
-    width: 20px;
-    height: 20px;
-    background: var(--muted);
-    border-radius: 4px;
-    transition: transform .15s, background .15s;
+    position: absolute; top: 3px; left: 3px; width: 20px; height: 20px;
+    background: var(--muted); border-radius: 50%; transition: transform .15s, background .15s;
   }
-
   .switch[aria-checked="true"] { background: var(--accent-deep); }
+  .switch[aria-checked="true"] .knob { transform: translateX(20px); background: #fff; }
 
-  .switch[aria-checked="true"] .knob {
-    transform: translateX(22px);
-    background: var(--on-accent);
-  }
+  .guide-intro { color: var(--muted); margin-bottom: 12px; }
 
-  .switch:focus-visible {
-    outline: 3px solid var(--text);
-    outline-offset: 2px;
-  }
-
-  /* Mod install guide */
-  .guide-intro {
-    color: var(--muted);
-    margin-bottom: 12px;
-  }
-
-  .guide-item {
-    background: var(--bg);
-    border: 2px solid var(--edge);
-    border-radius: 6px;
-    padding: 10px 14px;
-    margin-bottom: 8px;
-  }
-
+  .guide-item { border: 1px solid var(--edge); border-radius: 8px; padding: 10px 14px; margin-bottom: 8px; }
   .guide-item summary {
-    cursor: pointer;
-    font-weight: 700;
+    cursor: pointer; font-weight: 600; list-style: none;
+    display: flex; justify-content: space-between; align-items: center; gap: 12px;
   }
-
+  .guide-item summary::-webkit-details-marker { display: none; }
+  .guide-item summary::after {
+    content: ""; flex: none; width: 7px; height: 7px; margin-top: -3px;
+    border-right: 1.5px solid var(--muted); border-bottom: 1.5px solid var(--muted);
+    transform: rotate(45deg); transition: transform .2s;
+  }
+  .guide-item[open] summary::after { transform: rotate(-135deg); margin-top: 3px; }
+  .guide-item { transition: border-color .15s; }
+  .guide-item:hover { border-color: var(--muted); }
   .guide-item[open] summary { margin-bottom: 8px; }
-
   .guide-item p { font-size: .95rem; }
 
   .guide-note {
-    border-left: 4px solid var(--accent);
-    padding-left: 12px;
-    color: var(--muted);
-    font-size: .92rem;
-    margin-top: 14px;
+    border-left: 2px solid var(--accent); padding-left: 12px;
+    color: var(--muted); font-size: .92rem; margin-top: 14px;
   }
 
   code {
     background: var(--edge);
-    border-radius: 4px;
-    padding: 1px 6px;
-    font-size: .85em;
+    background: color-mix(in srgb, var(--edge) 70%, transparent);
+    border-radius: 4px; padding: 1px 6px; font-size: .85em;
     font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   }
 
   pre.tree {
-    background: var(--bg);
-    border: 2px solid var(--edge);
-    border-radius: 6px;
-    padding: 12px 16px;
-    margin: 8px 0 16px;
+    border: 1px solid var(--edge); border-radius: 8px; padding: 12px 16px; margin: 8px 0 16px;
     font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    font-size: .85rem;
-    line-height: 1.5;
-    overflow-x: auto;
+    font-size: .85rem; line-height: 1.5; overflow-x: auto;
   }
 
-  /* Tabs */
   .tabs {
-    display: flex;
-    gap: 8px;
-    margin-bottom: 22px;
-    flex-wrap: wrap;
+    position: relative; display: flex; gap: 6px; margin-bottom: 24px;
+    border-bottom: 1px solid var(--edge); overflow-x: auto; scrollbar-width: none;
   }
+  .tabs::-webkit-scrollbar { display: none; }
 
   .tab-btn {
-    background: var(--panel);
-    color: var(--text);
-    border: 2px solid var(--edge);
-    border-radius: 6px;
-    padding: 10px 18px;
-    font-family: inherit;
-    font-size: .95rem;
-    font-weight: 700;
-    cursor: pointer;
-    box-shadow: 0 3px 0 var(--shadow);
-    transition: transform .08s, box-shadow .08s;
+    background: none; color: var(--muted); border: none; border-radius: 6px 6px 0 0;
+    padding: 11px 16px 13px; font-family: inherit; font-size: 1rem; font-weight: 600;
+    cursor: pointer; white-space: nowrap; transition: color .2s, background-color .2s;
+  }
+  @media (hover: hover) {
+    .tab-btn:hover { color: var(--text); background: var(--panel); }
+  }
+  .tab-btn[aria-selected="true"] { color: var(--text); }
+
+  .tab-ind {
+    position: absolute; bottom: 0; left: 0; height: 2px; width: 0;
+    background: var(--accent); border-radius: 2px;
+    transition: transform .3s cubic-bezier(.4, 0, .2, 1), width .3s cubic-bezier(.4, 0, .2, 1);
   }
 
-  .tab-btn:hover { filter: brightness(1.08); }
-
-  .tab-btn:active {
-    transform: translateY(2px);
-    box-shadow: 0 1px 0 var(--shadow);
-  }
-
-  .tab-btn[aria-selected="true"] {
-    background: var(--accent);
-    color: var(--on-accent);
-  }
-
-  .tab-btn:focus-visible {
-    outline: 3px solid var(--text);
-    outline-offset: 2px;
-  }
+  .panel:not([hidden]) { animation: panel-in .28s ease both; }
+  @keyframes panel-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 
   main { flex: 1; }
 
   .card {
     background: var(--panel);
-    border: 2px solid var(--edge);
-    border-radius: 6px;
-    padding: 22px 24px;
-    margin-bottom: 22px;
-    box-shadow: 0 4px 0 var(--shadow);
+    background: color-mix(in srgb, var(--panel) 84%, transparent);
+    border: 1px solid var(--edge);
+    border: 1px solid color-mix(in srgb, var(--edge) 80%, transparent); border-radius: 12px;
+    padding: 26px 28px; margin-bottom: 20px;
   }
+  .card h2 { font-size: 1.15rem; font-weight: 700; margin-bottom: 16px; }
 
-  .card h2 {
-    font-size: 1.15rem;
-    font-weight: 700;
-    margin-bottom: 14px;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
+  .feature { padding: 12px 0; border-bottom: 1px solid var(--edge); }
+  .feature:last-child { border-bottom: none; padding-bottom: 0; }
+  .feature h3 { font-size: 1rem; font-weight: 600; }
+  .feature p { color: var(--muted); font-size: .95rem; margin-top: 2px; }
 
-  .card h2::before {
-    content: "";
-    width: 12px;
-    height: 12px;
-    background: var(--accent);
-    border-radius: 2px;
-    flex: none;
-  }
-
-  /* About text */
   .about-text { margin-bottom: 6px; }
 
-  /* Feature rows: chunky icon square + title + text */
-  .feature {
-    display: flex;
-    align-items: flex-start;
-    gap: 12px;
-    padding: 12px 0;
-    border-bottom: 2px solid var(--edge);
-  }
-
-  .feature:last-child { border-bottom: none; padding-bottom: 0; }
-
-  .feature-icon {
-    width: 30px;
-    height: 30px;
-    flex: none;
-    background: var(--accent);
-    color: var(--on-accent);
-    border-radius: 4px;
-    box-shadow: 0 3px 0 var(--accent-deep);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .feature-icon svg { width: 16px; height: 16px; }
-
-  .feature h3 {
-    font-size: 1rem;
-    font-weight: 700;
-    letter-spacing: .5px;
-  }
-
-  .feature p {
-    color: var(--muted);
-    font-size: .95rem;
-    margin-top: 2px;
-  }
-
-  /* Server info rows */
   .info-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px;
-    padding: 10px 0;
-    border-bottom: 2px solid var(--edge);
-    flex-wrap: wrap;
+    display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    padding: 10px 0; border-bottom: 1px solid var(--edge); flex-wrap: wrap;
   }
-
   .info-row:last-child { border-bottom: none; padding-bottom: 0; }
-
   .info-label { color: var(--muted); }
+  .info-value { font-weight: 600; word-break: break-all; }
+  #server-ip { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .95rem; }
+  .ip-box { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 
-  .info-value {
-    font-weight: 700;
-    font-size: 1.05rem;
-    word-break: break-all;
-  }
-
-  .ip-box {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    flex-wrap: wrap;
-  }
-
-  /* Chunky pixel buttons */
   .btn {
-    display: inline-block;
-    background: var(--accent);
-    color: var(--on-accent);
-    border: none;
-    border-radius: 4px;
-    padding: 9px 16px;
-    font-size: .92rem;
-    font-weight: 700;
-    font-family: inherit;
-    cursor: pointer;
-    text-decoration: none;
-    box-shadow: 0 4px 0 var(--accent-deep);
-    transition: transform .08s, box-shadow .08s;
+    display: inline-block; background: var(--accent); color: var(--on-accent);
+    border: none; border-radius: 8px; padding: 9px 18px;
+    font-size: .92rem; font-weight: 600; font-family: inherit;
+    cursor: pointer; text-decoration: none; transition: filter .15s, transform .1s;
   }
+  .btn:hover { filter: brightness(1.1); }
+  .btn:active { filter: brightness(.95); transform: translateY(1px); }
 
-  .btn:hover { filter: brightness(1.06); }
+  .steps, .rules { list-style: none; }
+  .steps { counter-reset: step; }
+  .rules { counter-reset: rule; }
 
-  .btn:active {
-    transform: translateY(3px);
-    box-shadow: 0 1px 0 var(--accent-deep);
+  .steps li, .rules li {
+    padding: 10px 0 10px 34px; position: relative; border-bottom: 1px solid var(--edge);
   }
+  .steps li:last-child, .rules li:last-child { border-bottom: none; }
 
-  .btn:focus-visible,
-  .theme-btn:focus-visible {
-    outline: 3px solid var(--text);
-    outline-offset: 2px;
+  .steps li { counter-increment: step; }
+  .rules li { counter-increment: rule; }
+
+  .steps li::before, .rules li::before {
+    position: absolute; left: 0; top: 10px; width: 24px;
+    font-weight: 700; font-variant-numeric: tabular-nums;
   }
+  .steps li::before { content: counter(step); color: var(--accent); }
+  .rules li::before { content: counter(rule); color: var(--muted); }
 
-  /* Steps */
-  .steps {
-    list-style: none;
-    counter-reset: step;
-  }
-
-  .steps li {
-    counter-increment: step;
-    padding: 10px 0 10px 46px;
-    position: relative;
-    border-bottom: 2px solid var(--edge);
-  }
-
-  .steps li:last-child { border-bottom: none; }
-
-  .steps li::before {
-    content: counter(step);
-    position: absolute;
-    left: 0;
-    top: 12px;
-    width: 30px;
-    height: 30px;
-    background: var(--accent);
-    color: var(--on-accent);
-    border-radius: 4px;
-    box-shadow: 0 3px 0 var(--accent-deep);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: .9rem;
-    font-weight: 800;
-  }
-
-  /* Rules */
-  .rules {
-    list-style: none;
-    counter-reset: rule;
-  }
-
-  .rules li {
-    counter-increment: rule;
-    padding: 10px 0 10px 46px;
-    position: relative;
-    border-bottom: 2px solid var(--edge);
-  }
-
-  .rules li:last-child { border-bottom: none; }
-
-  .rules li::before {
-    content: counter(rule);
-    position: absolute;
-    left: 0;
-    top: 12px;
-    width: 30px;
-    height: 30px;
-    background: var(--edge);
-    color: var(--accent);
-    border-radius: 4px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: .9rem;
-    font-weight: 800;
-  }
-
-  /* Discord */
   .discord-card { text-align: center; }
+  .discord-card p { color: var(--muted); margin-bottom: 16px; }
 
-  .discord-card p {
-    color: var(--muted);
-    margin-bottom: 16px;
+  footer { padding: 26px 20px 30px; margin-top: 8px; color: var(--muted); font-size: .85rem; }
+
+
+  #boot {
+    position: fixed; inset: 0; z-index: 100; background: var(--bg);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px;
+    transition: opacity .35s ease, visibility .35s;
+  }
+  #boot.done { opacity: 0; visibility: hidden; }
+  #boot .boot-title { font-size: 1.3rem; font-weight: 800; letter-spacing: 2px; }
+  #boot .boot-bar { width: 220px; height: 2px; background: var(--edge); overflow: hidden; border-radius: 2px; }
+  #boot .boot-fill { height: 100%; width: 0; background: var(--accent); transition: width .3s ease; }
+  #boot .boot-status {
+    color: var(--muted); font-size: .85rem; min-height: 1.4em;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   }
 
-  footer {
-    padding: 22px 0;
-    text-align: center;
-    color: var(--muted);
-    font-size: .85rem;
+
+  #wipe {
+    position: fixed; inset: 0; z-index: 200; background: var(--bg);
+    display: none; pointer-events: none;
+    clip-path: circle(150vmax at 50% 50%);
+  }
+  html.arriving #wipe, #wipe.run { display: block; }
+
+  html.theme-anim *, html.theme-anim *::before, html.theme-anim *::after {
+    transition: background-color .4s ease, border-color .4s ease, color .4s ease, fill .4s ease !important;
   }
 
-  /* Comfortable tap targets on phones */
   @media (max-width: 480px) {
-    .btn { padding: 12px 18px; }
-    .tab-btn { padding: 12px 18px; }
+    .btn { padding: 11px 18px; }
+    .tab-btn { padding: 12px 14px 14px; }
+    .card { padding: 20px 18px; }
     .close-btn { width: 44px; height: 44px; }
-    .switch { width: 56px; height: 30px; }
+    .switch { width: 54px; height: 30px; border-radius: 15px; }
     .switch .knob { width: 24px; height: 24px; }
-    .switch[aria-checked="true"] .knob { transform: translateX(26px); }
-    /* invisible hit-area padding so the toggle is easy to tap */
+    .switch[aria-checked="true"] .knob { transform: translateX(24px); }
     .switch::after { content: ""; position: absolute; inset: -9px; }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .btn, .theme-opt, .settings-btn, .tab-btn { transition: none; }
-    .settings, .backdrop { transition: none; }
-    .switch, .switch .knob { transition: none; }
-    .btn:active, .theme-opt:hover, .settings-btn:active, .tab-btn:active { transform: none; }
-  }
-
-  /* ===== New Year mode overrides ===== */
-  html[data-theme] {
-    --bg: #070b13;
-    --panel: #0f1624;
-    --edge: #22304a;
-    --text: #eaf1fb;
-    --muted: #92a4c2;
-    --accent: #2ee6c8;
-    --accent-deep: #159e88;
-    --on-accent: #052019;
-    --metal: #2c3a52;
-    --metal-dark: #202c40;
-    --shadow: rgba(0, 0, 0, .5);
-  }
-
-  /* Garland instead of the industrial strip */
-  .garland {
-    position: relative;
-    height: 16px;
-    background: #060a12;
-    border-bottom: 2px solid var(--edge);
-    overflow: hidden;
-  }
-
-  .bulbs {
-    position: absolute;
-    left: 0;
-    right: 0;
-    top: 4px;
-    height: 8px;
-    background-repeat: repeat-x;
-    animation: blink 1.6s infinite;
-  }
-
-  .b1 {
-    background-image: radial-gradient(circle 4px at 4px 4px, #ff5252 99%, transparent);
-    background-size: 48px 8px;
-  }
-
-  .b2 {
-    background-image: radial-gradient(circle 4px at 4px 4px, #e8c15a 99%, transparent);
-    background-size: 48px 8px;
-    background-position-x: 16px;
-    animation-delay: .5s;
-  }
-
-  .b3 {
-    background-image: radial-gradient(circle 4px at 4px 4px, #4caf6e 99%, transparent);
-    background-size: 48px 8px;
-    background-position-x: 32px;
-    animation-delay: 1s;
-  }
-
-  @keyframes blink {
-    0%, 100% { opacity: 1; }
-    50% { opacity: .3; }
-  }
-
-  header h1 { text-shadow: 0 0 22px rgba(46, 230, 200, .3); }
-
-  /* Festive gold on the card and step markers */
-  .card h2::before { background: #e8c15a; }
-
-  .steps li::before {
-    background: #e8c15a;
-    box-shadow: 0 3px 0 #a8862f;
-    color: #241a05;
-  }
-
-  /* Snowfall layer */
-  #snow {
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: 60;
-    overflow: hidden;
-  }
-
-  .flake {
-    position: absolute;
-    top: -4vh;
-    color: #ffffff;
-    animation: flake-fall linear infinite;
-    will-change: transform;
-    user-select: none;
-  }
-
-  @keyframes flake-fall {
-    to { transform: translate3d(var(--drift, 0px), 112vh, 0); }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .bulbs { animation: none; }
-    .flake { display: none; }
+    * { transition: none !important; }
+    .panel:not([hidden]), #menu-view * { animation: none !important; }
   }
 </style>
+<script>try{if(sessionStorage.getItem('wipe'))document.documentElement.classList.add('arriving')}catch(e){}</script>
 </head>
-<body>
+<body data-view="menu">
 
-<div class="garland" aria-hidden="true">
-  <span class="bulbs b1"></span>
-  <span class="bulbs b2"></span>
-  <span class="bulbs b3"></span>
+<div id="boot" role="status" aria-live="polite">
+  <div class="boot-title">NEON INDUSTRIES</div>
+  <div class="boot-bar"><div class="boot-fill" id="boot-fill"></div></div>
+  <div class="boot-status" id="boot-status">Проверка соединения</div>
 </div>
+<noscript><style>#boot{display:none}</style></noscript>
 
-<div id="snow" aria-hidden="true"></div>
+<div id="wipe" aria-hidden="true"></div>
+
+<canvas id="bg" aria-hidden="true"></canvas>
 
 <button class="settings-btn" id="settings-btn" type="button" aria-expanded="false" aria-controls="settings-panel" aria-label="Настройки">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -831,7 +429,6 @@
   </div>
 
   <p class="settings-hint">Оформление</p>
-
   <div class="setting-row">
     <span class="setting-desc">Новогодний режим</span>
     <button class="switch" id="newyear-switch" role="switch" aria-checked="true" type="button" aria-label="Новогодний режим">
@@ -841,21 +438,47 @@
 </aside>
 
 <header class="wrap">
-  <h1>NEON INDUSTRIES</h1>
-  <p>Create Technology • Cyberpunk • Survival</p>
+  <button class="logo" id="logo" type="button" aria-label="Главное меню" title="Главное меню">NEON INDUSTRIES</button>
 </header>
 
-<main class="wrap">
+<section id="menu-view" aria-label="Главное меню">
+  <div class="menu-inner">
+    <div>
+      <p class="hero-kicker">Модовый сервер Minecraft</p>
+      <h1 class="hero-title"><span>Neon</span><span class="line2">Industries</span></h1>
+      <p class="hero-sub">Create + Chromeware, Java 1.21.1</p>
+      <ul class="menu-list">
+        <li style="--i:0"><button class="menu-item" type="button" data-go="main"><span class="num">01</span>Главное</button></li>
+        <li style="--i:1"><button class="menu-item" type="button" data-go="mods"><span class="num">02</span>Моды</button></li>
+        <li style="--i:2"><button class="menu-item" type="button" data-go="rules"><span class="num">03</span>Правила</button></li>
+        <li style="--i:3"><a class="menu-item ext" href="https://discord.gg/xafEGEjS8u" target="_blank" rel="noopener"><span class="num">04</span>Discord</a></li>
+      </ul>
+    </div>
+    <aside class="play">
+      <div class="play-label">IP-адрес</div>
+      <div class="play-ip">
+        <span class="menu-ip">neon-industries.mcsh.gg</span>
+        <button class="btn" type="button" data-copy="neon-industries.mcsh.gg">Скопировать</button>
+      </div>
+      <div class="info-row"><span class="info-label">Minecraft</span><span class="info-value">1.21.1</span></div>
+      <div class="info-row"><span class="info-label">Загрузчик</span><span class="info-value">NeoForge</span></div>
+      <div class="info-row"><span class="info-label">Формат</span><span class="info-value">Modded Survival</span></div>
+      <a class="btn-big" href="https://github.com/w5263808-maker/neon-industries/releases/download/v1.0/mods.zip">Скачать сборку</a>
+    </aside>
+  </div>
+</section>
+
+<main class="wrap" id="site" hidden>
 
   <nav class="tabs" role="tablist" aria-label="Разделы сайта">
     <button class="tab-btn" role="tab" id="tab-main" data-tab="main" aria-selected="true" aria-controls="panel-main">Главное</button>
     <button class="tab-btn" role="tab" id="tab-mods" data-tab="mods" aria-selected="false" aria-controls="panel-mods" tabindex="-1">Моды</button>
     <button class="tab-btn" role="tab" id="tab-rules" data-tab="rules" aria-selected="false" aria-controls="panel-rules" tabindex="-1">Правила</button>
+  <span class="tab-ind" aria-hidden="true"></span>
   </nav>
 
   <div class="panel" id="panel-main" role="tabpanel" aria-labelledby="tab-main">
 
-  <!-- Server info -->
   <section class="card">
     <h2>Техническая информация</h2>
 
@@ -863,7 +486,7 @@
       <span class="info-label">IP-адрес</span>
       <span class="ip-box">
         <span class="info-value" id="server-ip">neon-industries.mcsh.gg</span>
-        <button class="btn" id="copy-btn" type="button">Скопировать</button>
+        <button class="btn" type="button" data-copy="neon-industries.mcsh.gg">Скопировать</button>
       </span>
     </div>
 
@@ -898,96 +521,58 @@
     </div>
   </section>
 
-  <!-- About + features -->
   <section class="card">
     <h2>О сервере</h2>
-    <p class="about-text">Добро пожаловать в NEON INDUSTRIES — мир, где механизмы становятся основой цивилизации, а технологии открывают новые возможности.</p>
+    <p class="about-text">NEON INDUSTRIES: модовый сервер Minecraft на Create и Chromeware. Карта открывается этапами, вход по вайтлисту через Discord.</p>
 
     <div class="feature">
-      <span class="feature-icon" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="12" cy="12" r="3"></circle>
-          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
-        </svg>
-      </span>
       <div>
-        <h3>ТЕХНОЛОГИИ</h3>
-        <p>Create, автоматизация, производственные линии, сложные механизмы и собственные промышленные комплексы.</p>
+        <h3>Технологии</h3>
+        <p>Create целиком: конвейеры и прессы. Собираешь линию, она крутится без тебя.</p>
       </div>
     </div>
 
     <div class="feature">
-      <span class="feature-icon" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="4" y="4" width="16" height="16" rx="2"></rect>
-          <rect x="9" y="9" width="6" height="6"></rect>
-          <path d="M15 2v2"></path><path d="M15 20v2"></path>
-          <path d="M2 15h2"></path><path d="M2 9h2"></path>
-          <path d="M20 15h2"></path><path d="M20 9h2"></path>
-          <path d="M9 2v2"></path><path d="M9 20v2"></path>
-        </svg>
-      </span>
       <div>
-        <h3>КИБЕРНЕТИКА</h3>
-        <p>Chromeware и Immersive Chromeware. Исследуй возможности технологических улучшений и создавай собственный стиль развития.</p>
+        <h3>Кибернетика</h3>
+        <p>Chromeware и Immersive Chromeware: протезы и импланты. Стоит дорого.</p>
       </div>
     </div>
 
     <div class="feature">
-      <span class="feature-icon" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="12" cy="12" r="10"></circle>
-          <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path>
-          <path d="M2 12h20"></path>
-        </svg>
-      </span>
       <div>
-        <h3>РАСШИРЯЮЩИЙСЯ МИР</h3>
-        <p>Территория сервера открывается постепенно. С каждым новым этапом сезона границы мира расширяются, открывая новые земли и возможности для исследования.</p>
+        <h3>Растущая карта</h3>
+        <p>Территория открывается по этапам сезона. С каждым этапом границы расходятся дальше.</p>
       </div>
     </div>
 
     <div class="feature">
-      <span class="feature-icon" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M19 17V5a2 2 0 0 0-2-2H4"></path>
-          <path d="M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3"></path>
-        </svg>
-      </span>
       <div>
-        <h3>ЗАДАНИЯ И ПРОГРЕСС</h3>
-        <p>Выполняй задания, развивай производство, исследуй новые технологии и достигай следующих этапов развития.</p>
+        <h3>Задания</h3>
+        <p>Задания открывают этапы развития. Дальше по карте только через них.</p>
       </div>
     </div>
 
     <div class="feature">
-      <span class="feature-icon" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M2 20a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8l-7 5V8l-7 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"></path>
-          <path d="M17 18h1"></path><path d="M12 18h1"></path><path d="M7 18h1"></path>
-        </svg>
-      </span>
       <div>
-        <h3>СОЗДАВАЙ СВОЁ</h3>
-        <p>Строй фабрики, автоматизируй процессы, объединяйся с другими игроками и создавай собственную индустриальную империю.</p>
+        <h3>Свои фабрики</h3>
+        <p>Строй линию, которая работает без тебя. Остальное уже в игре.</p>
       </div>
     </div>
   </section>
 
-  <!-- How to join -->
   <section class="card">
     <h2>Как зайти</h2>
     <ol class="steps">
-      <li>Скачай сборку — кнопка в карточке «Техническая информация».</li>
+      <li>Скачай сборку, кнопка в карточке «Техническая информация».</li>
       <li>Напиши админу в Discord, чтобы открыли доступ.</li>
       <li>В игре: «Сетевая игра», «Добавить сервер», вставь IP.</li>
     </ol>
   </section>
 
-  <!-- Discord -->
   <section class="card discord-card">
     <h2>Discord</h2>
-    <p>Общение, вопросы и помощь — в Discord.</p>
+    <p>Там отвечают на вопросы и зовут на сервер.</p>
     <a class="btn" href="https://discord.gg/xafEGEjS8u" target="_blank" rel="noopener">Присоединиться</a>
   </section>
 
@@ -995,20 +580,18 @@
 
   <div class="panel" id="panel-mods" role="tabpanel" aria-labelledby="tab-mods" hidden>
 
-  <!-- Download and unpack -->
   <section class="card">
     <h2>Скачивание и распаковка</h2>
-    <p class="guide-intro">Если вы скачали с сайта NEON INDUSTRIES архив <code>mods.zip</code> — следуйте этой инструкции. Все необходимые файлы уже находятся в архиве, каждый мод отдельно ставить не нужно.</p>
+    <p class="guide-intro">Если вы скачали с сайта NEON INDUSTRIES архив <code>mods.zip</code>, следуйте этой инструкции. Все необходимые файлы уже находятся в архиве, каждый мод отдельно ставить не нужно.</p>
     <ol class="steps">
       <li>На главной странице откройте карточку «Техническая информация» и нажмите «Скачать сборку».</li>
-      <li>Дождитесь окончания загрузки файла <code>mods.zip</code> — обычно он лежит в папке «Загрузки».</li>
+      <li>Дождитесь окончания загрузки файла <code>mods.zip</code>. Обычно он лежит в папке «Загрузки».</li>
       <li>Нажмите по архиву правой кнопкой мыши и выберите «Извлечь всё...» (подойдут WinRAR или 7-Zip).</li>
-      <li>Укажите место распаковки и нажмите «Извлечь» — вы получите папку с файлами модов.</li>
+      <li>Укажите место распаковки и нажмите «Извлечь». Получится папку с файлами модов.</li>
     </ol>
-    <p class="guide-note">Не переносите сам файл <code>mods.zip</code> в Minecraft — сначала обязательно распакуйте архив. Если у вас WinRAR или 7-Zip, можно использовать пункт «Извлечь в mods».</p>
+    <p class="guide-note">Не переносите сам файл <code>mods.zip</code> в Minecraft. Сначала распакуйте архив. Если у вас WinRAR или 7-Zip, можно использовать пункт «Извлечь в mods».</p>
   </section>
 
-  <!-- Game folder per launcher -->
   <section class="card">
     <h2>Откройте папку Minecraft</h2>
     <p class="guide-intro">Теперь нужно найти папку <code>mods</code>, в которую устанавливаются модификации. Выберите свой лаунчер:</p>
@@ -1091,7 +674,7 @@
       <summary>Legacy Launcher</summary>
       <ol class="steps">
         <li>Запустите Legacy Launcher и найдите значок открытия игровой папки.</li>
-        <li>Нажмите на него — откроется папка Minecraft.</li>
+        <li>Нажмите на него, откроется папка Minecraft.</li>
         <li>Найдите папку <code>mods</code>.</li>
       </ol>
       <p>Если вы используете отдельные папки для разных версий игры, открывайте папку именно профиля NeoForge 1.21.1.</p>
@@ -1101,14 +684,13 @@
       <summary>TLauncher</summary>
       <ol class="steps">
         <li>Откройте TLauncher и найдите значок папки в интерфейсе лаунчера.</li>
-        <li>Нажмите на него — откроется игровая папка Minecraft.</li>
+        <li>Нажмите на него, откроется игровая папка Minecraft.</li>
         <li>Найдите папку <code>mods</code>.</li>
       </ol>
       <p>Если папки <code>mods</code> нет, создайте её самостоятельно.</p>
     </details>
   </section>
 
-  <!-- Transfer mods -->
   <section class="card">
     <h2>Перенос модов</h2>
     <p class="guide-intro">Теперь самое главное:</p>
@@ -1116,7 +698,7 @@
       <li>Вернитесь в папку, куда вы распаковали архив <code>mods.zip</code>, и откройте её.</li>
       <li>Выделите все файлы модов сочетанием клавиш <code>Ctrl + A</code> и скопируйте <code>Ctrl + C</code>.</li>
       <li>Перейдите в папку <code>mods</code> вашего Minecraft и вставьте файлы <code>Ctrl + V</code>.</li>
-      <li>Дождитесь окончания копирования — в папке должны находиться файлы с расширением <code>.jar</code>.</li>
+      <li>Дождитесь окончания копирования. В папке должны находиться файлы с расширением <code>.jar</code>.</li>
     </ol>
 
     <p class="guide-intro">Пример правильной установки:</p>
@@ -1129,7 +711,7 @@
        ├── curios.jar
        └── остальные моды...</pre>
 
-    <p class="guide-note">Неправильно: не создавайте дополнительную папку <code>mods</code> внутри уже существующей — файлы кладутся прямо в неё.</p>
+    <p class="guide-note">Неправильно: не создавайте дополнительную папку <code>mods</code> внутри уже существующей. Файлы кладутся прямо в неё.</p>
     <pre class="tree">.minecraft
    └── mods
        └── mods
@@ -1137,7 +719,6 @@
            └── остальные моды...</pre>
   </section>
 
-  <!-- Launch -->
   <section class="card">
     <h2>Запуск NEON INDUSTRIES</h2>
     <ol class="steps">
@@ -1148,7 +729,6 @@
     </ol>
   </section>
 
-  <!-- Troubleshooting -->
   <section class="card">
     <h2>Если возникла ошибка</h2>
 
@@ -1169,16 +749,15 @@
 
     <details class="guide-item">
       <summary>Папки mods нет</summary>
-      <p>Создайте новую папку с названием <code>mods</code> — все буквы должны быть маленькими.</p>
+      <p>Создайте папку <code>mods</code>, название только маленькими буквами.</p>
     </details>
 
     <details class="guide-item">
       <summary>В архиве несколько папок</summary>
-      <p>Если внутри архива есть отдельная папка <code>mods</code>, откройте её и скопируйте её содержимое в игровую папку <code>mods</code>. Если архив содержит дополнительные папки вроде <code>config</code> — не переносите их в <code>mods</code>: для них предназначены отдельные игровые директории.</p>
+      <p>Если внутри архива есть отдельная папка <code>mods</code>, откройте её и скопируйте её содержимое в игровую папку <code>mods</code>. Если архив содержит дополнительные папки вроде <code>config</code>, не кладите их в <code>mods</code>: для них предназначены отдельные игровые директории.</p>
     </details>
   </section>
 
-  <!-- Technical requirements -->
   <section class="card">
     <h2>Технические требования</h2>
 
@@ -1207,23 +786,22 @@
       <span class="info-value">.jar</span>
     </div>
 
-    <p class="guide-note">При возникновении проблем обращайтесь к администрации сервера — в Discord на главной странице.</p>
+    <p class="guide-note">При возникновении проблем обращайтесь к администрации сервера в Discord (ссылка на главной).</p>
   </section>
 
   </div>
 
   <div class="panel" id="panel-rules" role="tabpanel" aria-labelledby="tab-rules" hidden>
 
-  <!-- Rules -->
   <section class="card">
     <h2>Правила</h2>
     <ol class="rules">
-      <li>Не читерь: x-ray, автикеры и любые другие читы — бан.</li>
-      <li>Не гриферишь чужие постройки и не открываешь чужие сундуки без спроса.</li>
-      <li>Уважай других игроков: без оскорблений, травли и спама — в чате и голосе.</li>
+      <li>Читы: x-ray, автокликеры и всё в этом духе. Бан без разговоров.</li>
+      <li>Не грифери чужие постройки и не открывай чужие сундуки без спроса.</li>
+      <li>В чате и в голосе без оскорблений и спама.</li>
       <li>Не строй у чужой базы или у спавна без разрешения.</li>
       <li>Баги сообщай в Discord. За использование чужих багов наказание строже.</li>
-      <li>Решения админов не обсуждаются на сервере — спорные вопросы разбираем в тикетах Discord.</li>
+      <li>Решения админов не обсуждаются на сервере. Спорное решаем через тикеты в Discord.</li>
     </ol>
   </section>
 
@@ -1231,23 +809,103 @@
 
 </main>
 
-<footer class="wrap">NEON INDUSTRIES — с Новым годом!</footer>
+<footer class="wrap">NEON INDUSTRIES. С Новым годом!</footer>
 
 <script>
-  // Settings drawer
+
+  window.addEventListener('pageshow', function (e) {
+    if (!e.persisted) return;
+    var wipe = document.getElementById('wipe');
+    wipe.classList.remove('run');
+    wipe.style.cssText = '';
+    document.documentElement.classList.remove('arriving');
+    var sw = document.getElementById('newyear-switch');
+    if (sw) sw.setAttribute('aria-checked', String(document.title.indexOf('новогодний') !== -1));
+  });
+
+  var THEME_BG = { neon: '#0b0f15', copper: '#15100a', magenta: '#120a16', day: '#edf1ef' };
+
+  function switchMode(url, targetBg, btn) {
+    var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (still) { window.location.href = url; return; }
+    var r = btn.getBoundingClientRect();
+    var x = Math.round(r.left + r.width / 2), y = Math.round(r.top + r.height / 2);
+    var wipe = document.getElementById('wipe');
+    btn.setAttribute('aria-checked', String(btn.getAttribute('aria-checked') !== 'true'));
+    wipe.style.background = targetBg;
+    wipe.style.clipPath = 'circle(0px at ' + x + 'px ' + y + 'px)';
+    wipe.classList.add('run');
+    setTimeout(function () {
+      wipe.style.transition = 'clip-path .65s ease-in';
+      wipe.style.clipPath = 'circle(150vmax at ' + x + 'px ' + y + 'px)';
+    }, 180);
+    setTimeout(function () {
+      try { sessionStorage.setItem('wipe', x + ',' + y); } catch (e) {}
+      window.location.href = url;
+    }, 880);
+  }
+
+  (function () {
+    var html = document.documentElement;
+    if (!html.classList.contains('arriving')) return;
+    var wipe = document.getElementById('wipe');
+    var pos = [window.innerWidth / 2, window.innerHeight / 2];
+    try {
+      var p = (sessionStorage.getItem('wipe') || '').split(',');
+      if (p.length === 2) pos = [parseInt(p[0], 10), parseInt(p[1], 10)];
+      sessionStorage.removeItem('wipe');
+    } catch (e) {}
+    function end() { html.classList.remove('arriving'); wipe.style.cssText = ''; }
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { end(); return; }
+    var boot = document.getElementById('boot');
+    if (boot) boot.remove();
+    wipe.getBoundingClientRect();
+    requestAnimationFrame(function () {
+      wipe.style.transition = 'clip-path .7s ease-out';
+      wipe.style.clipPath = 'circle(0px at ' + pos[0] + 'px ' + pos[1] + 'px)';
+      setTimeout(end, 760);
+    });
+  })();
+
+  (function () {
+    var boot = document.getElementById('boot');
+    if (!boot) return;
+    var fill = document.getElementById('boot-fill');
+    var status = document.getElementById('boot-status');
+    function close() { boot.classList.add('done'); setTimeout(function () { boot.remove(); }, 450); }
+
+    var seen = false;
+    try { seen = sessionStorage.getItem('boot-seen') === '1'; } catch (e) {}
+    if (seen || window.matchMedia('(prefers-reduced-motion: reduce)').matches) { boot.remove(); return; }
+    try { sessionStorage.setItem('boot-seen', '1'); } catch (e) {}
+
+    var steps = [
+      ['Проверка соединения', 33],
+      ['Загрузка данных сервера', 66],
+      ['Готово', 100]
+    ];
+    var i = 0;
+    function next() {
+      if (i >= steps.length) { setTimeout(close, 250); return; }
+      status.textContent = steps[i][0];
+      fill.style.width = steps[i][1] + '%';
+      i++;
+      setTimeout(next, i === steps.length ? 350 : 450);
+    }
+    next();
+  })();
+
   (function () {
     var openBtn = document.getElementById('settings-btn');
     var closeBtn = document.getElementById('settings-close');
     var panel = document.getElementById('settings-panel');
     var backdrop = document.getElementById('backdrop');
-
     function setOpen(open) {
       panel.classList.toggle('open', open);
       backdrop.classList.toggle('show', open);
       openBtn.setAttribute('aria-expanded', String(open));
       (open ? closeBtn : openBtn).focus();
     }
-
     openBtn.addEventListener('click', function () { setOpen(true); });
     closeBtn.addEventListener('click', function () { setOpen(false); });
     backdrop.addEventListener('click', function () { setOpen(false); });
@@ -1256,90 +914,205 @@
     });
   })();
 
-  // New Year mode switch: turns the mode off and returns to the normal page
-  document.getElementById('newyear-switch').addEventListener('click', function () {
-    window.location.href = 'index.html';
-  });
-
-  // Snowfall (skipped when reduced motion is on)
-  (function () {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    var layer = document.getElementById('snow');
-    for (var i = 0; i < 36; i++) {
-      var f = document.createElement('span');
-      f.className = 'flake';
-      f.textContent = '❄';
-      f.style.left = (Math.random() * 100) + 'vw';
-      f.style.fontSize = (8 + Math.random() * 8) + 'px';
-      f.style.opacity = String(.4 + Math.random() * .5);
-      f.style.animationDuration = (8 + Math.random() * 12) + 's';
-      f.style.animationDelay = (-Math.random() * 20) + 's';
-      f.style.setProperty('--drift', Math.round(-40 + Math.random() * 80) + 'px');
-      layer.appendChild(f);
-    }
-  })();
-
-  // Tabs: switch content panels
   (function () {
     var buttons = Array.prototype.slice.call(document.querySelectorAll('.tab-btn'));
     var panels = document.querySelectorAll('.panel');
     var nav = document.querySelector('.tabs');
+    var ind = nav.querySelector('.tab-ind');
+    var menu = document.getElementById('menu-view');
+    var site = document.getElementById('site');
+    var ids = ['main', 'mods', 'rules'];
 
-    function select(id) {
+    function place() {
+      var cur = buttons.filter(function (b) { return b.getAttribute('aria-selected') === 'true'; })[0];
+      if (!cur || !cur.offsetWidth) return;
+      ind.style.width = cur.offsetWidth + 'px';
+      ind.style.transform = 'translateX(' + cur.offsetLeft + 'px)';
+    }
+    function setTab(id) {
       buttons.forEach(function (b) {
         var on = b.dataset.tab === id;
         b.setAttribute('aria-selected', String(on));
         b.tabIndex = on ? 0 : -1;
       });
-      panels.forEach(function (p) {
-        p.hidden = p.id !== 'panel-' + id;
-      });
+      panels.forEach(function (p) { p.hidden = p.id !== 'panel-' + id; });
+    }
+    function show(view) {
+      if (view === 'menu') {
+        site.hidden = true; menu.hidden = false;
+        document.body.dataset.view = 'menu';
+      } else {
+        menu.hidden = true; site.hidden = false;
+        document.body.dataset.view = 'site';
+        setTab(view);
+        ind.style.transition = 'none';
+        place();
+        ind.getBoundingClientRect();
+        ind.style.transition = '';
+      }
+      window.scrollTo(0, 0);
+    }
+    function go(view) {
+      if (location.hash.slice(1) === view) show(view);
+      else location.hash = view;
+    }
+    function fromHash() {
+      var h = location.hash.slice(1);
+      show(ids.indexOf(h) > -1 ? h : 'menu');
     }
 
     buttons.forEach(function (b) {
-      b.addEventListener('click', function () { select(b.dataset.tab); });
+      b.addEventListener('click', function () {
+        setTab(b.dataset.tab); place(); go(b.dataset.tab);
+      });
     });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-go]'), function (el) {
+      el.addEventListener('click', function () { go(el.dataset.go); });
+    });
+    document.getElementById('logo').addEventListener('click', function () { go('menu'); });
 
-    // arrow keys move between tabs
     nav.addEventListener('keydown', function (e) {
       if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
       var cur = buttons.findIndex(function (b) { return b.getAttribute('aria-selected') === 'true'; });
       var next = e.key === 'ArrowRight' ? (cur + 1) % buttons.length : (cur - 1 + buttons.length) % buttons.length;
       buttons[next].focus();
-      select(buttons[next].dataset.tab);
+      setTab(buttons[next].dataset.tab); place(); go(buttons[next].dataset.tab);
       e.preventDefault();
     });
+
+    window.addEventListener('hashchange', fromHash);
+    window.addEventListener('resize', place);
+    window.addEventListener('load', place);
+    fromHash();
   })();
 
-  // Copy server IP to clipboard (with execCommand fallback for file:// contexts)
-  var copyBtn = document.getElementById('copy-btn');
-  copyBtn.addEventListener('click', function () {
-    var ip = document.getElementById('server-ip').textContent.trim();
-
-    function flash(ok) {
-      copyBtn.textContent = ok ? 'Скопировано' : 'Ошибка';
-      setTimeout(function () { copyBtn.textContent = 'Скопировать'; }, 1500);
-    }
-
-    function fallback() {
-      var ta = document.createElement('textarea');
-      ta.value = ip;
-      ta.style.position = 'fixed';
-      ta.style.opacity = '0';
-      document.body.appendChild(ta);
-      ta.select();
-      var ok = false;
-      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
-      document.body.removeChild(ta);
-      flash(ok);
-    }
-
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(ip).then(function () { flash(true); }, fallback);
-    } else {
-      fallback();
-    }
+  Array.prototype.forEach.call(document.querySelectorAll('[data-copy]'), function (btn) {
+    var label = btn.textContent;
+    btn.addEventListener('click', function () {
+      var text = btn.dataset.copy;
+      function flash(ok) {
+        btn.textContent = ok ? 'Скопировано' : 'Ошибка';
+        setTimeout(function () { btn.textContent = label; }, 1500);
+      }
+      function fallback() {
+        var ta = document.createElement('textarea');
+        ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        var ok = false;
+        try { ok = document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta);
+        flash(ok);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () { flash(true); }, fallback);
+      } else { fallback(); }
+    });
   });
+
+
+  document.getElementById('newyear-switch').addEventListener('click', function () {
+    var t = null;
+    try { t = localStorage.getItem('mc-theme'); } catch (e) {}
+    switchMode('index.html' + location.hash, THEME_BG[t] || THEME_BG.neon, this);
+  });
+
+  (function () {
+
+  var canvas = document.getElementById('bg');
+  var ctx = canvas.getContext('2d');
+  var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var w = 0, h = 0, dpr = 1;
+  var tx = -9999, ty = -9999, mx = -9999, my = -9999;
+
+  function accent() {
+    var v = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim();
+    var m = /^#?([0-9a-f]{6})$/i.exec(v);
+    if (!m) return [46, 230, 200];
+    var n = parseInt(m[1], 16);
+    return [n >> 16, (n >> 8) & 255, n & 255];
+  }
+
+  window.addEventListener('pointermove', function (e) { tx = e.clientX; ty = e.clientY; });
+  window.addEventListener('pointerdown', function (e) { tx = e.clientX; ty = e.clientY; });
+  function release(e) {
+    if (e.pointerType && e.pointerType !== 'mouse') {
+      setTimeout(function () { tx = ty = -9999; }, 500);
+    }
+  }
+  window.addEventListener('pointerup', release);
+  window.addEventListener('pointercancel', release);
+  document.addEventListener('mouseleave', function () { tx = ty = -9999; });
+
+  function fit(onSize, soft) {
+    if (soft && window.innerWidth === w && Math.abs(window.innerHeight - h) < 160) return;
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    w = window.innerWidth; h = window.innerHeight;
+    canvas.width = w * dpr; canvas.height = h * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    onSize();
+  }
+
+  var flakes = [], RADIUS = 150;
+
+  function spawn(top) {
+    var r = 0.8 + Math.random() * 2.4;
+    return {
+      x: Math.random() * w,
+      y: top ? -10 : Math.random() * h,
+      r: r,
+      fall: 0.25 + r * 0.28,
+      sway: Math.random() * 6.28,
+      vx: 0, vy: 0
+    };
+  }
+
+  function build() {
+    var n = Math.min(220, Math.max(70, Math.round(w * h / 9000)));
+    flakes = [];
+    for (var i = 0; i < n; i++) flakes.push(spawn(false));
+  }
+
+  function draw(t) {
+    ctx.clearRect(0, 0, w, h);
+    mx += (tx - mx) * 0.18; my += (ty - my) * 0.18;
+
+    if (mx > -5000) {
+      var g = ctx.createRadialGradient(mx, my, 0, mx, my, RADIUS * 1.6);
+      g.addColorStop(0, 'rgba(232,193,90,0.12)');
+      g.addColorStop(1, 'rgba(232,193,90,0)');
+      ctx.fillStyle = g;
+      ctx.fillRect(mx - RADIUS * 1.6, my - RADIUS * 1.6, RADIUS * 3.2, RADIUS * 3.2);
+    }
+
+    for (var i = 0; i < flakes.length; i++) {
+      var f = flakes[i];
+      var dx = f.x - mx, dy = f.y - my;
+      var dist = Math.sqrt(dx * dx + dy * dy) || 1;
+      if (dist < RADIUS) {
+        var p = 1 - dist / RADIUS;
+        f.vx += (dx / dist) * p * 1.1;
+        f.vy += (dy / dist) * p * 1.1;
+      }
+      f.vx *= 0.94; f.vy *= 0.94;
+      f.x += f.vx + Math.sin(t / 1500 + f.sway) * 0.3;
+      f.y += f.fall + f.vy;
+      if (f.y > h + 10 || f.x < -20 || f.x > w + 20) {
+        var s = spawn(true); f.x = s.x; f.y = s.y; f.vx = f.vy = 0;
+      }
+      ctx.fillStyle = 'rgba(255,255,255,' + (0.35 + f.r * 0.2).toFixed(2) + ')';
+      ctx.beginPath();
+      ctx.arc(f.x, f.y, f.r, 0, 6.2832);
+      ctx.fill();
+    }
+  }
+
+  function loop(t) { draw(t); requestAnimationFrame(loop); }
+
+  fit(build);
+  window.addEventListener('resize', function () { fit(build, true); });
+  if (still) draw(0); else requestAnimationFrame(loop);
+  })();
+
 </script>
 
 </body>
