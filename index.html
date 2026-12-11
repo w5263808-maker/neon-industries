@@ -1,0 +1,1299 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="neon">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEON INDUSTRIES</title>
+<style>
+  /* Theme palettes: neon (default), copper, magenta, day */
+  :root,
+  [data-theme="neon"] {
+    --bg: #0c1016;
+    --panel: #151b24;
+    --edge: #28323e;
+    --text: #e9eff5;
+    --muted: #8d9aab;
+    --accent: #2ee6c8;
+    --accent-deep: #159e88;
+    --on-accent: #052019;
+    --metal: #39434f;
+    --metal-dark: #2b333d;
+    --shadow: rgba(0, 0, 0, .35);
+  }
+  [data-theme="copper"] {
+    --bg: #16100a;
+    --panel: #201810;
+    --edge: #3b2d1d;
+    --text: #f4ecdd;
+    --muted: #b49b7c;
+    --accent: #e0913f;
+    --accent-deep: #a5622a;
+    --on-accent: #241203;
+    --metal: #46392a;
+    --metal-dark: #362b1f;
+    --shadow: rgba(0, 0, 0, .35);
+  }
+  [data-theme="magenta"] {
+    --bg: #130a17;
+    --panel: #1d1123;
+    --edge: #372141;
+    --text: #f4e9f8;
+    --muted: #ab90b8;
+    --accent: #d95ae0;
+    --accent-deep: #9d34a6;
+    --on-accent: #230623;
+    --metal: #413049;
+    --metal-dark: #322439;
+    --shadow: rgba(0, 0, 0, .35);
+  }
+  [data-theme="day"] {
+    --bg: #edf1ef;
+    --panel: #ffffff;
+    --edge: #ccd6d1;
+    --text: #1c242b;
+    --muted: #5b6870;
+    --accent: #12b39a;
+    --accent-deep: #0b8271;
+    --on-accent: #ffffff;
+    --metal: #b9c4bf;
+    --metal-dark: #a4b0aa;
+    --shadow: rgba(50, 65, 60, .18);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .wrap {
+    width: 100%;
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  /* Industrial strip: checkered neon top over dark metal */
+  .strip-accent {
+    height: 14px;
+    background: repeating-linear-gradient(90deg,
+      var(--accent) 0 10px,
+      var(--accent-deep) 10px 20px);
+  }
+  .strip-metal {
+    height: 20px;
+    background: repeating-linear-gradient(90deg,
+      var(--metal) 0 14px,
+      var(--metal-dark) 14px 28px);
+  }
+
+  header {
+    padding: 40px 0 28px;
+    text-align: center;
+  }
+
+  header h1 {
+    font-size: 2.4rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+  }
+
+  header p {
+    color: var(--muted);
+    margin-top: 6px;
+  }
+
+  /* Settings drawer */
+  .settings-btn {
+    position: fixed;
+    top: 44px;
+    right: 20px;
+    z-index: 40;
+    width: 42px;
+    height: 42px;
+    background: var(--panel);
+    color: var(--text);
+    border: 2px solid var(--edge);
+    border-radius: 6px;
+    box-shadow: 0 3px 0 var(--shadow);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform .08s, box-shadow .08s;
+  }
+
+  .settings-btn:hover { filter: brightness(1.08); }
+
+  .settings-btn:active {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 var(--shadow);
+  }
+
+  .settings-btn:focus-visible,
+  .theme-opt:focus-visible,
+  .close-btn:focus-visible {
+    outline: 3px solid var(--text);
+    outline-offset: 2px;
+  }
+
+  .settings-btn svg { width: 20px; height: 20px; }
+
+  .backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, .45);
+    z-index: 45;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .15s;
+  }
+
+  .backdrop.show {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .settings {
+    position: fixed;
+    top: 0;
+    right: 0;
+    height: 100%;
+    width: 320px;
+    max-width: 88vw;
+    background: var(--panel);
+    border-left: 2px solid var(--edge);
+    z-index: 50;
+    padding: 20px;
+    overflow-y: auto;
+    transform: translateX(105%);
+    transition: transform .2s ease;
+  }
+
+  .settings.open { transform: translateX(0); }
+
+  .settings-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+  }
+
+  .settings-head h2 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .settings-head h2::before {
+    content: "";
+    width: 12px;
+    height: 12px;
+    background: var(--accent);
+    border-radius: 2px;
+    flex: none;
+  }
+
+  .close-btn {
+    width: 32px;
+    height: 32px;
+    background: var(--edge);
+    color: var(--text);
+    border: none;
+    border-radius: 4px;
+    font-size: 1rem;
+    cursor: pointer;
+  }
+
+  .settings-hint {
+    color: var(--muted);
+    font-size: .9rem;
+    margin-bottom: 10px;
+  }
+
+  .theme-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .theme-opt {
+    background: var(--bg);
+    border: 2px solid var(--edge);
+    border-radius: 6px;
+    padding: 8px;
+    cursor: pointer;
+    text-align: left;
+    font-family: inherit;
+    color: var(--text);
+    transition: transform .08s;
+  }
+
+  .theme-opt:hover { transform: translateY(-2px); }
+
+  .theme-opt[aria-pressed="true"] {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 2px var(--accent);
+  }
+
+  .theme-name {
+    display: block;
+    margin-top: 6px;
+    font-size: .85rem;
+    font-weight: 700;
+  }
+
+  /* Mini theme previews */
+  .mini {
+    display: block;
+    border: 2px solid var(--edge);
+    border-radius: 4px;
+    overflow: hidden;
+    background: var(--m-bg);
+  }
+
+  .mini-neon {
+    --m-bg: #0c1016;
+    --m-text: #e9eff5;
+    --m-muted: #8d9aab;
+    --m-accent: #2ee6c8;
+    --m-deep: #159e88;
+    --m-metal: #39434f;
+    --m-metal-dark: #2b333d;
+  }
+
+  .mini-copper {
+    --m-bg: #16100a;
+    --m-text: #f4ecdd;
+    --m-muted: #b49b7c;
+    --m-accent: #e0913f;
+    --m-deep: #a5622a;
+    --m-metal: #46392a;
+    --m-metal-dark: #362b1f;
+  }
+
+  .mini-magenta {
+    --m-bg: #130a17;
+    --m-text: #f4e9f8;
+    --m-muted: #ab90b8;
+    --m-accent: #d95ae0;
+    --m-deep: #9d34a6;
+    --m-metal: #413049;
+    --m-metal-dark: #322439;
+  }
+
+  .mini-day {
+    --m-bg: #edf1ef;
+    --m-text: #1c242b;
+    --m-muted: #5b6870;
+    --m-accent: #12b39a;
+    --m-deep: #0b8271;
+    --m-metal: #b9c4bf;
+    --m-metal-dark: #a4b0aa;
+  }
+
+  .mini-strip {
+    display: block;
+    height: 8px;
+    background: repeating-linear-gradient(90deg,
+      var(--m-accent) 0 6px,
+      var(--m-deep) 6px 12px);
+  }
+
+  .mini-metal {
+    display: block;
+    height: 6px;
+    background: repeating-linear-gradient(90deg,
+      var(--m-metal) 0 8px,
+      var(--m-metal-dark) 8px 16px);
+  }
+
+  .mini-body { display: block; padding: 8px; }
+
+  .mini-line {
+    display: block;
+    height: 5px;
+    border-radius: 2px;
+    margin-bottom: 5px;
+  }
+
+  .mini-line.t { background: var(--m-text); }
+  .mini-line.m { background: var(--m-muted); }
+
+  .w40 { width: 40%; }
+  .w60 { width: 60%; }
+  .w80 { width: 80%; }
+
+  .mini-btn {
+    display: block;
+    width: 50%;
+    height: 10px;
+    background: var(--m-accent);
+    border-radius: 3px;
+    box-shadow: 0 2px 0 var(--m-deep);
+    margin-top: 8px;
+  }
+
+  /* Settings rows (toggles) */
+  .setting-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    background: var(--bg);
+    border: 2px solid var(--edge);
+    border-radius: 6px;
+    padding: 10px 12px;
+  }
+
+  .setting-desc { font-size: .9rem; }
+
+  .switch {
+    width: 48px;
+    height: 26px;
+    flex: none;
+    background: var(--edge);
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    position: relative;
+    transition: background .15s;
+  }
+
+  .switch .knob {
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 20px;
+    height: 20px;
+    background: var(--muted);
+    border-radius: 4px;
+    transition: transform .15s, background .15s;
+  }
+
+  .switch[aria-checked="true"] { background: var(--accent-deep); }
+
+  .switch[aria-checked="true"] .knob {
+    transform: translateX(22px);
+    background: var(--on-accent);
+  }
+
+  .switch:focus-visible {
+    outline: 3px solid var(--text);
+    outline-offset: 2px;
+  }
+
+  /* Mod install guide */
+  .guide-intro {
+    color: var(--muted);
+    margin-bottom: 12px;
+  }
+
+  .guide-item {
+    background: var(--bg);
+    border: 2px solid var(--edge);
+    border-radius: 6px;
+    padding: 10px 14px;
+    margin-bottom: 8px;
+  }
+
+  .guide-item summary {
+    cursor: pointer;
+    font-weight: 700;
+  }
+
+  .guide-item[open] summary { margin-bottom: 8px; }
+
+  .guide-item p { font-size: .95rem; }
+
+  .guide-note {
+    border-left: 4px solid var(--accent);
+    padding-left: 12px;
+    color: var(--muted);
+    font-size: .92rem;
+    margin-top: 14px;
+  }
+
+  code {
+    background: var(--edge);
+    border-radius: 4px;
+    padding: 1px 6px;
+    font-size: .85em;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+
+  pre.tree {
+    background: var(--bg);
+    border: 2px solid var(--edge);
+    border-radius: 6px;
+    padding: 12px 16px;
+    margin: 8px 0 16px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: .85rem;
+    line-height: 1.5;
+    overflow-x: auto;
+  }
+
+  /* Tabs */
+  .tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 22px;
+    flex-wrap: wrap;
+  }
+
+  .tab-btn {
+    background: var(--panel);
+    color: var(--text);
+    border: 2px solid var(--edge);
+    border-radius: 6px;
+    padding: 10px 18px;
+    font-family: inherit;
+    font-size: .95rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 3px 0 var(--shadow);
+    transition: transform .08s, box-shadow .08s;
+  }
+
+  .tab-btn:hover { filter: brightness(1.08); }
+
+  .tab-btn:active {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 var(--shadow);
+  }
+
+  .tab-btn[aria-selected="true"] {
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+
+  .tab-btn:focus-visible {
+    outline: 3px solid var(--text);
+    outline-offset: 2px;
+  }
+
+  main { flex: 1; }
+
+  .card {
+    background: var(--panel);
+    border: 2px solid var(--edge);
+    border-radius: 6px;
+    padding: 22px 24px;
+    margin-bottom: 22px;
+    box-shadow: 0 4px 0 var(--shadow);
+  }
+
+  .card h2 {
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .card h2::before {
+    content: "";
+    width: 12px;
+    height: 12px;
+    background: var(--accent);
+    border-radius: 2px;
+    flex: none;
+  }
+
+  /* About text */
+  .about-text { margin-bottom: 6px; }
+
+  /* Feature rows: chunky icon square + title + text */
+  .feature {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 2px solid var(--edge);
+  }
+
+  .feature:last-child { border-bottom: none; padding-bottom: 0; }
+
+  .feature-icon {
+    width: 30px;
+    height: 30px;
+    flex: none;
+    background: var(--accent);
+    color: var(--on-accent);
+    border-radius: 4px;
+    box-shadow: 0 3px 0 var(--accent-deep);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .feature-icon svg { width: 16px; height: 16px; }
+
+  .feature h3 {
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: .5px;
+  }
+
+  .feature p {
+    color: var(--muted);
+    font-size: .95rem;
+    margin-top: 2px;
+  }
+
+  /* Server info rows */
+  .info-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 2px solid var(--edge);
+    flex-wrap: wrap;
+  }
+
+  .info-row:last-child { border-bottom: none; padding-bottom: 0; }
+
+  .info-label { color: var(--muted); }
+
+  .info-value {
+    font-weight: 700;
+    font-size: 1.05rem;
+    word-break: break-all;
+  }
+
+  .ip-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  /* Chunky pixel buttons */
+  .btn {
+    display: inline-block;
+    background: var(--accent);
+    color: var(--on-accent);
+    border: none;
+    border-radius: 4px;
+    padding: 9px 16px;
+    font-size: .92rem;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+    text-decoration: none;
+    box-shadow: 0 4px 0 var(--accent-deep);
+    transition: transform .08s, box-shadow .08s;
+  }
+
+  .btn:hover { filter: brightness(1.06); }
+
+  .btn:active {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 var(--accent-deep);
+  }
+
+  .btn:focus-visible,
+  .theme-btn:focus-visible {
+    outline: 3px solid var(--text);
+    outline-offset: 2px;
+  }
+
+  /* Steps */
+  .steps {
+    list-style: none;
+    counter-reset: step;
+  }
+
+  .steps li {
+    counter-increment: step;
+    padding: 10px 0 10px 46px;
+    position: relative;
+    border-bottom: 2px solid var(--edge);
+  }
+
+  .steps li:last-child { border-bottom: none; }
+
+  .steps li::before {
+    content: counter(step);
+    position: absolute;
+    left: 0;
+    top: 12px;
+    width: 30px;
+    height: 30px;
+    background: var(--accent);
+    color: var(--on-accent);
+    border-radius: 4px;
+    box-shadow: 0 3px 0 var(--accent-deep);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: .9rem;
+    font-weight: 800;
+  }
+
+  /* Rules */
+  .rules {
+    list-style: none;
+    counter-reset: rule;
+  }
+
+  .rules li {
+    counter-increment: rule;
+    padding: 10px 0 10px 46px;
+    position: relative;
+    border-bottom: 2px solid var(--edge);
+  }
+
+  .rules li:last-child { border-bottom: none; }
+
+  .rules li::before {
+    content: counter(rule);
+    position: absolute;
+    left: 0;
+    top: 12px;
+    width: 30px;
+    height: 30px;
+    background: var(--edge);
+    color: var(--accent);
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: .9rem;
+    font-weight: 800;
+  }
+
+  /* Discord */
+  .discord-card { text-align: center; }
+
+  .discord-card p {
+    color: var(--muted);
+    margin-bottom: 16px;
+  }
+
+  footer {
+    padding: 22px 0;
+    text-align: center;
+    color: var(--muted);
+    font-size: .85rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .btn, .theme-opt, .settings-btn, .tab-btn { transition: none; }
+    .settings, .backdrop { transition: none; }
+    .switch, .switch .knob { transition: none; }
+    .btn:active, .theme-opt:hover, .settings-btn:active, .tab-btn:active { transform: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="strip-accent"></div>
+<div class="strip-metal"></div>
+
+<button class="settings-btn" id="settings-btn" type="button" aria-expanded="false" aria-controls="settings-panel" aria-label="Настройки">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <circle cx="12" cy="12" r="3"></circle>
+    <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+  </svg>
+</button>
+
+<div class="backdrop" id="backdrop"></div>
+
+<aside class="settings" id="settings-panel" aria-label="Настройки">
+  <div class="settings-head">
+    <h2>Настройки</h2>
+    <button class="close-btn" id="settings-close" type="button" aria-label="Закрыть настройки">✕</button>
+  </div>
+
+  <p class="settings-hint">Тема оформления</p>
+
+  <div class="theme-grid">
+    <button class="theme-opt" data-theme="neon" aria-pressed="true">
+      <span class="mini mini-neon" aria-hidden="true">
+        <span class="mini-strip"></span>
+        <span class="mini-metal"></span>
+        <span class="mini-body">
+          <span class="mini-line t w60"></span>
+          <span class="mini-line m w80"></span>
+          <span class="mini-line m w40"></span>
+          <span class="mini-btn"></span>
+        </span>
+      </span>
+      <span class="theme-name">Неон</span>
+    </button>
+
+    <button class="theme-opt" data-theme="copper" aria-pressed="false">
+      <span class="mini mini-copper" aria-hidden="true">
+        <span class="mini-strip"></span>
+        <span class="mini-metal"></span>
+        <span class="mini-body">
+          <span class="mini-line t w60"></span>
+          <span class="mini-line m w80"></span>
+          <span class="mini-line m w40"></span>
+          <span class="mini-btn"></span>
+        </span>
+      </span>
+      <span class="theme-name">Медь</span>
+    </button>
+
+    <button class="theme-opt" data-theme="magenta" aria-pressed="false">
+      <span class="mini mini-magenta" aria-hidden="true">
+        <span class="mini-strip"></span>
+        <span class="mini-metal"></span>
+        <span class="mini-body">
+          <span class="mini-line t w60"></span>
+          <span class="mini-line m w80"></span>
+          <span class="mini-line m w40"></span>
+          <span class="mini-btn"></span>
+        </span>
+      </span>
+      <span class="theme-name">Магента</span>
+    </button>
+
+    <button class="theme-opt" data-theme="day" aria-pressed="false">
+      <span class="mini mini-day" aria-hidden="true">
+        <span class="mini-strip"></span>
+        <span class="mini-metal"></span>
+        <span class="mini-body">
+          <span class="mini-line t w60"></span>
+          <span class="mini-line m w80"></span>
+          <span class="mini-line m w40"></span>
+          <span class="mini-btn"></span>
+        </span>
+      </span>
+      <span class="theme-name">День</span>
+    </button>
+  </div>
+
+  <p class="settings-hint">Новогодний режим</p>
+
+  <div class="setting-row">
+    <span class="setting-desc">Праздничное оформление сайта</span>
+    <button class="switch" id="newyear-switch" role="switch" aria-checked="false" type="button" aria-label="Новогодний режим">
+      <span class="knob"></span>
+    </button>
+  </div>
+</aside>
+
+<header class="wrap">
+  <h1>NEON INDUSTRIES</h1>
+  <p>Create Technology • Cyberpunk • Survival</p>
+</header>
+
+<main class="wrap">
+
+  <nav class="tabs" role="tablist" aria-label="Разделы сайта">
+    <button class="tab-btn" role="tab" id="tab-main" data-tab="main" aria-selected="true" aria-controls="panel-main">Главное</button>
+    <button class="tab-btn" role="tab" id="tab-mods" data-tab="mods" aria-selected="false" aria-controls="panel-mods" tabindex="-1">Моды</button>
+    <button class="tab-btn" role="tab" id="tab-rules" data-tab="rules" aria-selected="false" aria-controls="panel-rules" tabindex="-1">Правила</button>
+  </nav>
+
+  <div class="panel" id="panel-main" role="tabpanel" aria-labelledby="tab-main">
+
+  <!-- Server info -->
+  <section class="card">
+    <h2>Техническая информация</h2>
+
+    <div class="info-row">
+      <span class="info-label">IP-адрес</span>
+      <span class="ip-box">
+        <span class="info-value" id="server-ip">neon-industries.mcsh.gg</span>
+        <button class="btn" id="copy-btn" type="button">Скопировать</button>
+      </span>
+    </div>
+
+    <div class="info-row">
+      <span class="info-label">Minecraft</span>
+      <span class="info-value">1.21.1</span>
+    </div>
+
+    <div class="info-row">
+      <span class="info-label">Загрузчик</span>
+      <span class="info-value">NeoForge</span>
+    </div>
+
+    <div class="info-row">
+      <span class="info-label">Основа</span>
+      <span class="info-value">Create + Chromeware</span>
+    </div>
+
+    <div class="info-row">
+      <span class="info-label">Формат</span>
+      <span class="info-value">Modded Survival</span>
+    </div>
+
+    <div class="info-row">
+      <span class="info-label">Версия сервера</span>
+      <span class="info-value">NEON INDUSTRIES 1.0</span>
+    </div>
+
+    <div class="info-row">
+      <span class="info-label">Сборка</span>
+      <a class="btn" id="modpack-btn" href="mods.zip" download>Скачать сборку</a>
+    </div>
+  </section>
+
+  <!-- About + features -->
+  <section class="card">
+    <h2>О сервере</h2>
+    <p class="about-text">Добро пожаловать в NEON INDUSTRIES — мир, где механизмы становятся основой цивилизации, а технологии открывают новые возможности.</p>
+
+    <div class="feature">
+      <span class="feature-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+        </svg>
+      </span>
+      <div>
+        <h3>ТЕХНОЛОГИИ</h3>
+        <p>Create, автоматизация, производственные линии, сложные механизмы и собственные промышленные комплексы.</p>
+      </div>
+    </div>
+
+    <div class="feature">
+      <span class="feature-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="4" y="4" width="16" height="16" rx="2"></rect>
+          <rect x="9" y="9" width="6" height="6"></rect>
+          <path d="M15 2v2"></path><path d="M15 20v2"></path>
+          <path d="M2 15h2"></path><path d="M2 9h2"></path>
+          <path d="M20 15h2"></path><path d="M20 9h2"></path>
+          <path d="M9 2v2"></path><path d="M9 20v2"></path>
+        </svg>
+      </span>
+      <div>
+        <h3>КИБЕРНЕТИКА</h3>
+        <p>Chromeware и Immersive Chromeware. Исследуй возможности технологических улучшений и создавай собственный стиль развития.</p>
+      </div>
+    </div>
+
+    <div class="feature">
+      <span class="feature-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"></circle>
+          <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path>
+          <path d="M2 12h20"></path>
+        </svg>
+      </span>
+      <div>
+        <h3>РАСШИРЯЮЩИЙСЯ МИР</h3>
+        <p>Территория сервера открывается постепенно. С каждым новым этапом сезона границы мира расширяются, открывая новые земли и возможности для исследования.</p>
+      </div>
+    </div>
+
+    <div class="feature">
+      <span class="feature-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M19 17V5a2 2 0 0 0-2-2H4"></path>
+          <path d="M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3"></path>
+        </svg>
+      </span>
+      <div>
+        <h3>ЗАДАНИЯ И ПРОГРЕСС</h3>
+        <p>Выполняй задания, развивай производство, исследуй новые технологии и достигай следующих этапов развития.</p>
+      </div>
+    </div>
+
+    <div class="feature">
+      <span class="feature-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M2 20a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8l-7 5V8l-7 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"></path>
+          <path d="M17 18h1"></path><path d="M12 18h1"></path><path d="M7 18h1"></path>
+        </svg>
+      </span>
+      <div>
+        <h3>СОЗДАВАЙ СВОЁ</h3>
+        <p>Строй фабрики, автоматизируй процессы, объединяйся с другими игроками и создавай собственную индустриальную империю.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- How to join -->
+  <section class="card">
+    <h2>Как зайти</h2>
+    <ol class="steps">
+      <li>Скачай сборку — кнопка в карточке «Техническая информация».</li>
+      <li>Напиши админу в Discord, чтобы открыли доступ.</li>
+      <li>В игре: «Сетевая игра», «Добавить сервер», вставь IP.</li>
+    </ol>
+  </section>
+
+  <!-- Discord -->
+  <section class="card discord-card">
+    <h2>Discord</h2>
+    <p>Общение, вопросы и помощь — в Discord.</p>
+    <a class="btn" href="https://discord.gg/xafEGEjS8u" target="_blank" rel="noopener">Присоединиться</a>
+  </section>
+
+  </div>
+
+  <div class="panel" id="panel-mods" role="tabpanel" aria-labelledby="tab-mods" hidden>
+
+  <!-- Download and unpack -->
+  <section class="card">
+    <h2>Скачивание и распаковка</h2>
+    <p class="guide-intro">Если вы скачали с сайта NEON INDUSTRIES архив <code>mods.zip</code> — следуйте этой инструкции. Все необходимые файлы уже находятся в архиве, каждый мод отдельно ставить не нужно.</p>
+    <ol class="steps">
+      <li>На главной странице откройте карточку «Техническая информация» и нажмите «Скачать сборку».</li>
+      <li>Дождитесь окончания загрузки файла <code>mods.zip</code> — обычно он лежит в папке «Загрузки».</li>
+      <li>Нажмите по архиву правой кнопкой мыши и выберите «Извлечь всё...» (подойдут WinRAR или 7-Zip).</li>
+      <li>Укажите место распаковки и нажмите «Извлечь» — вы получите папку с файлами модов.</li>
+    </ol>
+    <p class="guide-note">Не переносите сам файл <code>mods.zip</code> в Minecraft — сначала обязательно распакуйте архив. Если у вас WinRAR или 7-Zip, можно использовать пункт «Извлечь в mods».</p>
+  </section>
+
+  <!-- Game folder per launcher -->
+  <section class="card">
+    <h2>Откройте папку Minecraft</h2>
+    <p class="guide-intro">Теперь нужно найти папку <code>mods</code>, в которую устанавливаются модификации. Выберите свой лаунчер:</p>
+
+    <details class="guide-item">
+      <summary>Minecraft Launcher (официальный)</summary>
+      <ol class="steps">
+        <li>Откройте Minecraft Launcher и перейдите в раздел «Установки».</li>
+        <li>Найдите профиль NeoForge 1.21.1, нажмите на три точки рядом с ним и выберите «Изменить».</li>
+        <li>Найдите поле «Папка игры» (Game Directory) и откройте указанную папку через Проводник Windows.</li>
+        <li>Найдите папку <code>mods</code>.</li>
+      </ol>
+      <p>Если используется стандартная папка игры Windows, можно нажать <code>Win + R</code>, ввести <code>%appdata%\.minecraft</code> и нажать Enter.</p>
+    </details>
+
+    <details class="guide-item">
+      <summary>CurseForge</summary>
+      <ol class="steps">
+        <li>Откройте CurseForge и перейдите в раздел Minecraft.</li>
+        <li>Откройте «Мои сборки» (My Modpacks).</li>
+        <li>Найдите профиль NEON INDUSTRIES или созданный вами профиль NeoForge.</li>
+        <li>Нажмите на три точки у профиля и выберите «Открыть папку» (Open Folder).</li>
+        <li>Откройте папку <code>mods</code>.</li>
+      </ol>
+    </details>
+
+    <details class="guide-item">
+      <summary>Modrinth App</summary>
+      <ol class="steps">
+        <li>Откройте Modrinth App и перейдите в раздел Library.</li>
+        <li>Найдите свой профиль Minecraft 1.21.1 NeoForge.</li>
+        <li>Нажмите на три точки возле профиля и выберите Open Folder.</li>
+        <li>Найдите папку <code>mods</code>.</li>
+      </ol>
+    </details>
+
+    <details class="guide-item">
+      <summary>Prism Launcher</summary>
+      <ol class="steps">
+        <li>Откройте Prism Launcher и найдите свою установку NEON INDUSTRIES.</li>
+        <li>Нажмите по ней правой кнопкой мыши.</li>
+        <li>Выберите Folder → Minecraft Folder.</li>
+        <li>Найдите папку <code>mods</code>.</li>
+      </ol>
+      <p>В некоторых версиях лаунчера можно также открыть вкладку Mods через Edit и перетащить файлы непосредственно в неё.</p>
+    </details>
+
+    <details class="guide-item">
+      <summary>GDLauncher</summary>
+      <ol class="steps">
+        <li>Откройте GDLauncher и найдите свой игровой профиль.</li>
+        <li>Нажмите по нему правой кнопкой мыши → More Options → Open Folder.</li>
+        <li>В открывшейся папке найдите вложенную папку <code>instance</code> и откройте её.</li>
+        <li>Найдите папку <code>mods</code>.</li>
+      </ol>
+    </details>
+
+    <details class="guide-item">
+      <summary>ATLauncher</summary>
+      <ol class="steps">
+        <li>Откройте ATLauncher и перейдите во вкладку Instances.</li>
+        <li>Найдите свою установку Minecraft 1.21.1 NeoForge.</li>
+        <li>Откройте меню управления экземпляром и нажмите Open Folder, если эта команда доступна.</li>
+        <li>Перейдите в папку <code>mods</code>.</li>
+      </ol>
+    </details>
+
+    <details class="guide-item">
+      <summary>SKlauncher</summary>
+      <ol class="steps">
+        <li>Откройте SKlauncher и перейдите в Installations Manager.</li>
+        <li>Найдите свою установку NeoForge 1.21.1.</li>
+        <li>Нажмите по ней правой кнопкой мыши и выберите Open Installation Directory.</li>
+        <li>В открывшейся папке найдите <code>mods</code>.</li>
+      </ol>
+      <p>Если вы использовали отдельную папку для установки, открывайте именно её, а не стандартную <code>.minecraft</code>.</p>
+    </details>
+
+    <details class="guide-item">
+      <summary>Legacy Launcher</summary>
+      <ol class="steps">
+        <li>Запустите Legacy Launcher и найдите значок открытия игровой папки.</li>
+        <li>Нажмите на него — откроется папка Minecraft.</li>
+        <li>Найдите папку <code>mods</code>.</li>
+      </ol>
+      <p>Если вы используете отдельные папки для разных версий игры, открывайте папку именно профиля NeoForge 1.21.1.</p>
+    </details>
+
+    <details class="guide-item">
+      <summary>TLauncher</summary>
+      <ol class="steps">
+        <li>Откройте TLauncher и найдите значок папки в интерфейсе лаунчера.</li>
+        <li>Нажмите на него — откроется игровая папка Minecraft.</li>
+        <li>Найдите папку <code>mods</code>.</li>
+      </ol>
+      <p>Если папки <code>mods</code> нет, создайте её самостоятельно.</p>
+    </details>
+  </section>
+
+  <!-- Transfer mods -->
+  <section class="card">
+    <h2>Перенос модов</h2>
+    <p class="guide-intro">Теперь самое главное:</p>
+    <ol class="steps">
+      <li>Вернитесь в папку, куда вы распаковали архив <code>mods.zip</code>, и откройте её.</li>
+      <li>Выделите все файлы модов сочетанием клавиш <code>Ctrl + A</code> и скопируйте <code>Ctrl + C</code>.</li>
+      <li>Перейдите в папку <code>mods</code> вашего Minecraft и вставьте файлы <code>Ctrl + V</code>.</li>
+      <li>Дождитесь окончания копирования — в папке должны находиться файлы с расширением <code>.jar</code>.</li>
+    </ol>
+
+    <p class="guide-intro">Пример правильной установки:</p>
+    <pre class="tree">.minecraft
+   └── mods
+       ├── create.jar
+       ├── architectury.jar
+       ├── chromeware.jar
+       ├── copycats.jar
+       ├── curios.jar
+       └── остальные моды...</pre>
+
+    <p class="guide-note">Неправильно: не создавайте дополнительную папку <code>mods</code> внутри уже существующей — файлы кладутся прямо в неё.</p>
+    <pre class="tree">.minecraft
+   └── mods
+       └── mods
+           ├── create.jar
+           └── остальные моды...</pre>
+  </section>
+
+  <!-- Launch -->
+  <section class="card">
+    <h2>Запуск NEON INDUSTRIES</h2>
+    <ol class="steps">
+      <li>Откройте свой лаунчер и выберите Minecraft 1.21.1.</li>
+      <li>Убедитесь, что выбран NeoForge и используется Java 21.</li>
+      <li>Нажмите «Играть» и дождитесь загрузки игры.</li>
+      <li>Откройте «Сетевая игра» и добавьте адрес сервера NEON INDUSTRIES.</li>
+    </ol>
+  </section>
+
+  <!-- Troubleshooting -->
+  <section class="card">
+    <h2>Если возникла ошибка</h2>
+
+    <details class="guide-item">
+      <summary>Игра вылетает при запуске</summary>
+      <p>Проверьте, все ли файлы из архива находятся в правильной папке, и соответствует ли версия загрузчика требованиям сборки.</p>
+    </details>
+
+    <details class="guide-item">
+      <summary>Не удаётся зайти на сервер</summary>
+      <p>Убедитесь, что у вас установлены все обязательные моды и правильная версия NeoForge.</p>
+    </details>
+
+    <details class="guide-item">
+      <summary>В меню нет модов</summary>
+      <p>Проверьте, не оставили ли вы файлы внутри вложенной папки <code>mods/mods</code>.</p>
+    </details>
+
+    <details class="guide-item">
+      <summary>Папки mods нет</summary>
+      <p>Создайте новую папку с названием <code>mods</code> — все буквы должны быть маленькими.</p>
+    </details>
+
+    <details class="guide-item">
+      <summary>В архиве несколько папок</summary>
+      <p>Если внутри архива есть отдельная папка <code>mods</code>, откройте её и скопируйте её содержимое в игровую папку <code>mods</code>. Если архив содержит дополнительные папки вроде <code>config</code> — не переносите их в <code>mods</code>: для них предназначены отдельные игровые директории.</p>
+    </details>
+  </section>
+
+  <!-- Technical requirements -->
+  <section class="card">
+    <h2>Технические требования</h2>
+
+    <div class="info-row">
+      <span class="info-label">Minecraft Java Edition</span>
+      <span class="info-value">1.21.1</span>
+    </div>
+
+    <div class="info-row">
+      <span class="info-label">Mod Loader</span>
+      <span class="info-value">NeoForge</span>
+    </div>
+
+    <div class="info-row">
+      <span class="info-label">Java</span>
+      <span class="info-value">21</span>
+    </div>
+
+    <div class="info-row">
+      <span class="info-label">Сборка</span>
+      <span class="info-value">NEON INDUSTRIES</span>
+    </div>
+
+    <div class="info-row">
+      <span class="info-label">Файлы модов</span>
+      <span class="info-value">.jar</span>
+    </div>
+
+    <p class="guide-note">При возникновении проблем обращайтесь к администрации сервера — в Discord на главной странице.</p>
+  </section>
+
+  </div>
+
+  <div class="panel" id="panel-rules" role="tabpanel" aria-labelledby="tab-rules" hidden>
+
+  <!-- Rules -->
+  <section class="card">
+    <h2>Правила</h2>
+    <ol class="rules">
+      <li>Не читерь: x-ray, автикеры и любые другие читы — бан.</li>
+      <li>Не гриферишь чужие постройки и не открываешь чужие сундуки без спроса.</li>
+      <li>Уважай других игроков: без оскорблений, травли и спама — в чате и голосе.</li>
+      <li>Не строй у чужой базы или у спавна без разрешения.</li>
+      <li>Баги сообщай в Discord. За использование чужих багов наказание строже.</li>
+      <li>Решения админов не обсуждаются на сервере — спорные вопросы разбираем в тикетах Discord.</li>
+    </ol>
+  </section>
+
+  </div>
+
+</main>
+
+<footer class="wrap">Твоя территория. Твои технологии. Твоя индустрия.</footer>
+
+<script>
+  // Settings drawer
+  (function () {
+    var openBtn = document.getElementById('settings-btn');
+    var closeBtn = document.getElementById('settings-close');
+    var panel = document.getElementById('settings-panel');
+    var backdrop = document.getElementById('backdrop');
+
+    function setOpen(open) {
+      panel.classList.toggle('open', open);
+      backdrop.classList.toggle('show', open);
+      openBtn.setAttribute('aria-expanded', String(open));
+      (open ? closeBtn : openBtn).focus();
+    }
+
+    openBtn.addEventListener('click', function () { setOpen(true); });
+    closeBtn.addEventListener('click', function () { setOpen(false); });
+    backdrop.addEventListener('click', function () { setOpen(false); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && panel.classList.contains('open')) setOpen(false);
+    });
+  })();
+
+  // Theme switcher with localStorage persistence
+  (function () {
+    var KEY = 'mc-theme';
+    var buttons = document.querySelectorAll('.theme-opt');
+
+    function apply(theme) {
+      document.documentElement.dataset.theme = theme;
+      buttons.forEach(function (btn) {
+        btn.setAttribute('aria-pressed', String(btn.dataset.theme === theme));
+      });
+    }
+
+    var saved = null;
+    try { saved = localStorage.getItem(KEY); } catch (e) {}
+    if (saved && document.querySelector('.theme-opt[data-theme="' + saved + '"]')) apply(saved);
+
+    buttons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        apply(btn.dataset.theme);
+        try { localStorage.setItem(KEY, btn.dataset.theme); } catch (e) {}
+      });
+    });
+  })();
+
+  // New Year mode lives in a separate page; switch navigates to it
+  document.getElementById('newyear-switch').addEventListener('click', function () {
+    window.location.href = 'new-year.html';
+  });
+
+  // Tabs: switch content panels
+  (function () {
+    var buttons = Array.prototype.slice.call(document.querySelectorAll('.tab-btn'));
+    var panels = document.querySelectorAll('.panel');
+    var nav = document.querySelector('.tabs');
+
+    function select(id) {
+      buttons.forEach(function (b) {
+        var on = b.dataset.tab === id;
+        b.setAttribute('aria-selected', String(on));
+        b.tabIndex = on ? 0 : -1;
+      });
+      panels.forEach(function (p) {
+        p.hidden = p.id !== 'panel-' + id;
+      });
+    }
+
+    buttons.forEach(function (b) {
+      b.addEventListener('click', function () { select(b.dataset.tab); });
+    });
+
+    // arrow keys move between tabs
+    nav.addEventListener('keydown', function (e) {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      var cur = buttons.findIndex(function (b) { return b.getAttribute('aria-selected') === 'true'; });
+      var next = e.key === 'ArrowRight' ? (cur + 1) % buttons.length : (cur - 1 + buttons.length) % buttons.length;
+      buttons[next].focus();
+      select(buttons[next].dataset.tab);
+      e.preventDefault();
+    });
+  })();
+
+  // Copy server IP to clipboard (with execCommand fallback for file:// contexts)
+  var copyBtn = document.getElementById('copy-btn');
+  copyBtn.addEventListener('click', function () {
+    var ip = document.getElementById('server-ip').textContent.trim();
+
+    function flash(ok) {
+      copyBtn.textContent = ok ? 'Скопировано' : 'Ошибка';
+      setTimeout(function () { copyBtn.textContent = 'Скопировать'; }, 1500);
+    }
+
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = ip;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      flash(ok);
+    }
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(ip).then(function () { flash(true); }, fallback);
+    } else {
+      fallback();
+    }
+  });
+</script>
+
+</body>
+</html>
