@@ -1,7 +1,7 @@
 # NEON INDUSTRIES
 
 Сайт Minecraft-сервера **NEON INDUSTRIES**.
-Minecraft 1.21.1, NeoForge, Create + Chromeware, modded survival.
+Minecraft 1.21.1, NeoForge, Chromeware (Create по желанию), modded survival.
 
 ## Ссылки
 
