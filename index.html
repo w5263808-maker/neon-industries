@@ -252,6 +252,8 @@
     color: var(--muted); font-size: .92rem; margin-top: 14px;
   }
 
+  .guide-paths { color: var(--muted); font-size: .85rem; line-height: 1.7; margin-top: 8px; overflow-wrap: anywhere; }
+
   code {
     background: var(--edge);
     background: color-mix(in srgb, var(--edge) 70%, transparent);
@@ -579,150 +581,146 @@
 
   <section class="card">
     <h2>Скачивание и распаковка</h2>
-    <p class="guide-intro">Если вы скачали с сайта NEON INDUSTRIES архив <code>mods.zip</code>, следуйте этой инструкции. Все необходимые файлы уже находятся в архиве, каждый мод отдельно ставить не нужно.</p>
+    <p class="guide-intro">Скачай <code>mods.zip</code> кнопкой «Скачать сборку» на главной. Внутри лежит папка <code>Neon_Industries 2.0</code>, а в ней <code>mods</code>, <code>config</code>, <code>fancymenu_data</code> и <code>icon.png</code>. Ставить моды по одному не нужно.</p>
     <ol class="steps">
-      <li>На главной странице откройте карточку «Техническая информация» и нажмите «Скачать сборку».</li>
-      <li>Дождитесь окончания загрузки файла <code>mods.zip</code>. Обычно он лежит в папке «Загрузки».</li>
-      <li>Нажмите по архиву правой кнопкой мыши и выберите «Извлечь всё...» (подойдут WinRAR или 7-Zip).</li>
-      <li>Укажите место распаковки и нажмите «Извлечь». Получится папку с файлами модов.</li>
+      <li>Открой карточку «Техническая информация» и нажми «Скачать сборку».</li>
+      <li>Дождись загрузки <code>mods.zip</code>. Обычно он лежит в папке «Загрузки».</li>
+      <li>Нажми по архиву правой кнопкой мыши и выбери «Извлечь всё...» (подойдут WinRAR или 7-Zip).</li>
+      <li>Укажи место распаковки и нажми «Извлечь». Появится папка <code>Neon_Industries 2.0</code>.</li>
     </ol>
-    <p class="guide-note">Не переносите сам файл <code>mods.zip</code> в Minecraft. Сначала распакуйте архив. Если у вас WinRAR или 7-Zip, можно использовать пункт «Извлечь в mods».</p>
+    <p class="guide-note">Сам архив в Minecraft не кидай. Нужны три папки из <code>Neon_Industries 2.0</code>: <code>mods</code>, <code>config</code> и <code>fancymenu_data</code>. Файл <code>icon.png</code> нужен только для иконки профиля в лаунчере.</p>
   </section>
 
   <section class="card">
-    <h2>Откройте папку Minecraft</h2>
-    <p class="guide-intro">Теперь нужно найти папку <code>mods</code>, в которую устанавливаются модификации. Выберите свой лаунчер:</p>
+    <h2>Куда кидать файлы</h2>
+    <p class="guide-intro">Открой игровую папку своего лаунчера и перенеси туда <code>config</code>, <code>fancymenu_data</code> и <code>mods</code> с заменой файлов. Выбери лаунчер:</p>
 
     <details class="guide-item">
       <summary>Minecraft Launcher (официальный)</summary>
       <ol class="steps">
-        <li>Откройте Minecraft Launcher и перейдите в раздел «Установки».</li>
-        <li>Найдите профиль NeoForge 1.21.1, нажмите на три точки рядом с ним и выберите «Изменить».</li>
-        <li>Найдите поле «Папка игры» (Game Directory) и откройте указанную папку через Проводник Windows.</li>
-        <li>Найдите папку <code>mods</code>.</li>
+        <li>Открой лаунчер и перейди во вкладку «Установки» (Installations).</li>
+        <li>Наведи курсор на профиль с загрузчиком NeoForge и нажми иконку папки справа от кнопки «Играть». Если делаешь отдельный каталог: «Настроить» у профиля → поле «Каталог игры» → любая пустая папка.</li>
+        <li>Перетащи в открывшуюся папку <code>config</code>, <code>fancymenu_data</code> и <code>mods</code> с заменой файлов.</li>
       </ol>
-      <p>Если используется стандартная папка игры Windows, можно нажать <code>Win + R</code>, ввести <code>%appdata%\.minecraft</code> и нажать Enter.</p>
+      <p>Файл <code>icon.png</code> здесь не нужен: в официальном лаунчере иконка ставится вручную в настройках профиля.</p>
+      <p class="guide-paths">Windows: <code>%APPDATA%\.minecraft</code><br>macOS: <code>~/Library/Application Support/minecraft</code><br>Linux: <code>~/.minecraft</code></p>
     </details>
 
     <details class="guide-item">
-      <summary>CurseForge</summary>
+      <summary>CurseForge App</summary>
       <ol class="steps">
-        <li>Откройте CurseForge и перейдите в раздел Minecraft.</li>
-        <li>Откройте «Мои сборки» (My Modpacks).</li>
-        <li>Найдите профиль NEON INDUSTRIES или созданный вами профиль NeoForge.</li>
-        <li>Нажмите на три точки у профиля и выберите «Открыть папку» (Open Folder).</li>
-        <li>Откройте папку <code>mods</code>.</li>
+        <li>Нажми <b>Create Custom Profile</b> (Создать свой профиль), выбери версию игры и загрузчик.</li>
+        <li>Нажми на три точки у созданного профиля или правой кнопкой мыши и выбери <b>Open Folder</b> (Открыть папку).</li>
+        <li>Перетащи в открывшуюся папку профиля <code>config</code>, <code>fancymenu_data</code> и <code>mods</code> с заменой файлов.</li>
       </ol>
+      <p>Иконку <code>icon.png</code> можно поставить в настройках профиля: <b>Edit Profile</b> → <b>Change Image</b>.</p>
+      <p class="guide-paths">Windows: <code>C:\Users\&lt;Имя&gt;\curseforge\minecraft\Instances\&lt;Название_профиля&gt;</code><br>macOS: <code>/Users/&lt;Имя&gt;/Documents/curseforge/minecraft/Instances/&lt;Название_профиля&gt;</code><br>Linux: <code>/home/&lt;Имя&gt;/Documents/curseforge/minecraft/Instances/&lt;Название_профиля&gt;</code></p>
     </details>
 
     <details class="guide-item">
       <summary>Modrinth App</summary>
       <ol class="steps">
-        <li>Откройте Modrinth App и перейдите в раздел Library.</li>
-        <li>Найдите свой профиль Minecraft 1.21.1 NeoForge.</li>
-        <li>Нажмите на три точки возле профиля и выберите Open Folder.</li>
-        <li>Найдите папку <code>mods</code>.</li>
+        <li>Нажми <b>+</b> (Create new instance) слева, выбери версию игры и загрузчик.</li>
+        <li>Зайди на страницу созданного профиля, нажми на три точки справа от кнопки запуска и выбери <b>Open folder</b>.</li>
+        <li>Перетащи туда <code>config</code>, <code>fancymenu_data</code> и <code>mods</code> с заменой файлов.</li>
       </ol>
+      <p>Иконку <code>icon.png</code> можно загрузить в настройках профиля: <b>Options</b> → <b>Edit icon</b>.</p>
+      <p class="guide-paths">Windows: <code>%APPDATA%\ModrinthApp\profiles\&lt;Название_профиля&gt;</code><br>macOS: <code>~/Library/Application Support/ModrinthApp/profiles/&lt;Название_профиля&gt;</code><br>Linux: <code>~/.local/share/ModrinthApp/profiles/&lt;Название_профиля&gt;</code></p>
     </details>
 
     <details class="guide-item">
       <summary>Prism Launcher</summary>
       <ol class="steps">
-        <li>Откройте Prism Launcher и найдите свою установку NEON INDUSTRIES.</li>
-        <li>Нажмите по ней правой кнопкой мыши.</li>
-        <li>Выберите Folder → Minecraft Folder.</li>
-        <li>Найдите папку <code>mods</code>.</li>
+        <li>Нажми <b>Добавить инстанс</b> (Add Instance), выбери версию Minecraft и загрузчик.</li>
+        <li>Выдели созданный инстанс одним кликом и в правом меню нажми <b>Папка</b> (Folder) — откроется папка <code>minecraft</code> или <code>.minecraft</code> внутри инстанса.</li>
+        <li>Прямо в эту папку закинь <code>config</code>, <code>fancymenu_data</code> и <code>mods</code> с заменой файлов.</li>
       </ol>
-      <p>В некоторых версиях лаунчера можно также открыть вкладку Mods через Edit и перетащить файлы непосредственно в неё.</p>
+      <p>Чтобы поставить <code>icon.png</code>, нажми на стандартную иконку инстанса в правом меню и выбери файл с диска.</p>
+      <p class="guide-paths">Windows: <code>%APPDATA%\PrismLauncher\instances\&lt;Название&gt;\.minecraft</code><br>macOS: <code>~/Library/Application Support/PrismLauncher/instances/&lt;Название&gt;/minecraft</code><br>Linux: <code>~/.local/share/PrismLauncher/instances/&lt;Название&gt;/.minecraft</code><br>Flatpak: <code>~/.var/app/org.prismlauncher.PrismLauncher/data/PrismLauncher/instances/...</code></p>
     </details>
 
     <details class="guide-item">
       <summary>GDLauncher</summary>
       <ol class="steps">
-        <li>Откройте GDLauncher и найдите свой игровой профиль.</li>
-        <li>Нажмите по нему правой кнопкой мыши → More Options → Open Folder.</li>
-        <li>В открывшейся папке найдите вложенную папку <code>instance</code> и откройте её.</li>
-        <li>Найдите папку <code>mods</code>.</li>
+        <li>Нажми <b>+</b> в левом нижнем углу, выбери Vanilla, версию игры и нужный загрузчик.</li>
+        <li>Нажми правой кнопкой мыши по созданному инстансу → <b>Open Folder</b> (Открыть папку).</li>
+        <li>Откроется корень инстанса, где лежат <code>instance.json</code> и папка <code>instance</code>. Зайди внутрь папки <code>instance/</code>.</li>
+        <li>В папку <code>instance/</code> перенеси <code>config</code>, <code>fancymenu_data</code> и <code>mods</code> с заменой файлов.</li>
       </ol>
+      <p><code>icon.png</code> положи уровнем выше — рядом с <code>instance.json</code>.</p>
+      <p class="guide-paths">Windows: <code>%APPDATA%\gdlauncher_carbon\data\instances\&lt;Название&gt;\instance</code><br>macOS: <code>~/Library/Application Support/gdlauncher_carbon/data/instances/&lt;Название&gt;/instance</code><br>Linux: <code>~/.local/share/gdlauncher_carbon/data/instances/&lt;Название&gt;/instance</code></p>
     </details>
 
     <details class="guide-item">
       <summary>ATLauncher</summary>
       <ol class="steps">
-        <li>Откройте ATLauncher и перейдите во вкладку Instances.</li>
-        <li>Найдите свою установку Minecraft 1.21.1 NeoForge.</li>
-        <li>Откройте меню управления экземпляром и нажмите Open Folder, если эта команда доступна.</li>
-        <li>Перейдите в папку <code>mods</code>.</li>
+        <li>Перейди во вкладку <b>Vanilla Packs</b>, выбери версию игры и загрузчик, нажми <b>Create Instance</b>.</li>
+        <li>Перейди во вкладку <b>Instances</b>, найди свой профиль и нажми кнопку <b>Open Folder</b>.</li>
+        <li>В открывшуюся папку кидай <code>config</code>, <code>fancymenu_data</code> и <code>mods</code> с заменой файлов.</li>
       </ol>
+      <p>Для иконки нажми <b>Edit Instance</b> → <b>Change Image</b> в самом лаунчере.</p>
+      <p class="guide-paths">Windows: <code>%APPDATA%\ATLauncher\instances\&lt;Название&gt;</code><br>macOS и Linux: зависит от того, куда распакован сам лаунчер — внутри его папки лежит <code>instances/&lt;Название&gt;</code>.</p>
     </details>
 
     <details class="guide-item">
       <summary>SKlauncher</summary>
       <ol class="steps">
-        <li>Откройте SKlauncher и перейдите в Installations Manager.</li>
-        <li>Найдите свою установку NeoForge 1.21.1.</li>
-        <li>Нажмите по ней правой кнопкой мыши и выберите Open Installation Directory.</li>
-        <li>В открывшейся папке найдите <code>mods</code>.</li>
+        <li>Зайди в <b>Менеджер установок</b> (Installation Manager), создай профиль с нужной версией и загрузчиком.</li>
+        <li>В настройках профиля поставь галочку <b>Use separate instance folder</b> (Использовать отдельную папку), чтобы сборка не смешалась с другими версиями игры.</li>
+        <li>Нажми правой кнопкой мыши по созданному профилю → <b>Open installation directory</b> (Открыть папку установки).</li>
+        <li>В открывшуюся папку закинь <code>config</code>, <code>fancymenu_data</code> и <code>mods</code> с заменой файлов.</li>
       </ol>
-      <p>Если вы использовали отдельную папку для установки, открывайте именно её, а не стандартную <code>.minecraft</code>.</p>
+      <p class="guide-paths">Windows: <code>%APPDATA%\.minecraft\instances\&lt;Название&gt;</code><br>macOS: <code>~/Library/Application Support/minecraft/instances/&lt;Название&gt;</code><br>Linux: <code>~/.minecraft/instances/&lt;Название&gt;</code></p>
     </details>
 
     <details class="guide-item">
-      <summary>Legacy Launcher</summary>
+      <summary>Legacy Launcher (бывший TL Legacy)</summary>
       <ol class="steps">
-        <li>Запустите Legacy Launcher и найдите значок открытия игровой папки.</li>
-        <li>Нажмите на него, откроется папка Minecraft.</li>
-        <li>Найдите папку <code>mods</code>.</li>
+        <li>В главном окне лаунчера нажми иконку шестерёнки (Настройки) → <b>Настройки лаунчера и игры</b> → вкладка <b>Minecraft</b>.</li>
+        <li>В пункте <b>Разделять папки</b> выбери «Отдельная папка для каждой версии». Без этого моды смешаются с другими сборками.</li>
+        <li>Выбери в списке версий нужный NeoForge, запусти его один раз до главного меню и закрой игру.</li>
+        <li>Нажми иконку папки в главном меню лаунчера. Если включено разделение папок, зайди в <code>home/&lt;Название_версии&gt;</code>.</li>
+        <li>Туда закинь <code>config</code>, <code>fancymenu_data</code> и <code>mods</code> с заменой файлов.</li>
       </ol>
-      <p>Если вы используете отдельные папки для разных версий игры, открывайте папку именно профиля NeoForge 1.21.1.</p>
+      <p class="guide-paths">Windows: <code>%APPDATA%\.minecraft\home\&lt;Версия&gt;</code><br>macOS: <code>~/Library/Application Support/minecraft/home/&lt;Версия&gt;</code><br>Linux: <code>~/.minecraft/home/&lt;Версия&gt;</code></p>
     </details>
 
     <details class="guide-item">
       <summary>TLauncher</summary>
       <ol class="steps">
-        <li>Откройте TLauncher и найдите значок папки в интерфейсе лаунчера.</li>
-        <li>Нажмите на него, откроется игровая папка Minecraft.</li>
-        <li>Найдите папку <code>mods</code>.</li>
+        <li>В главном меню нажми иконку шестерёнки в правом нижнем углу → <b>Настройки</b>.</li>
+        <li>Поставь галочку <b>«Отдельная папка для каждой версии»</b> и сохрани. Без этого сборка сломает другие моды.</li>
+        <li>Выбери в списке версий нужный загрузчик NeoForge, нажми <b>Войти в игру</b>, дождись главного меню и закрой игру.</li>
+        <li>Нажми иконку папки в правом нижнем углу → зайди в <code>versions</code> → в папку с названием твоей версии.</li>
+        <li>Внутрь этой папки перетащи <code>config</code>, <code>fancymenu_data</code> и <code>mods</code> с заменой файлов.</li>
       </ol>
-      <p>Если папки <code>mods</code> нет, создайте её самостоятельно.</p>
+      <p class="guide-paths">Windows: <code>%APPDATA%\.minecraft\versions\&lt;Название_версии&gt;</code><br>macOS: <code>~/Library/Application Support/minecraft/versions/&lt;Название_версии&gt;</code><br>Linux: <code>~/.minecraft/versions/&lt;Название_версии&gt;</code></p>
     </details>
   </section>
 
   <section class="card">
-    <h2>Перенос модов</h2>
-    <p class="guide-intro">Теперь самое главное:</p>
+    <h2>Проверь перед запуском</h2>
     <ol class="steps">
-      <li>Вернитесь в папку, куда вы распаковали архив <code>mods.zip</code>, и откройте её.</li>
-      <li>Выделите все файлы модов сочетанием клавиш <code>Ctrl + A</code> и скопируйте <code>Ctrl + C</code>.</li>
-      <li>Перейдите в папку <code>mods</code> вашего Minecraft и вставьте файлы <code>Ctrl + V</code>.</li>
-      <li>Дождитесь окончания копирования. В папке должны находиться файлы с расширением <code>.jar</code>.</li>
+      <li>В папке <code>mods</code> лежат <code>.jar</code> из <code>Neon_Industries 2.0/mods</code>, без вложенной <code>mods/mods</code>.</li>
+      <li>Папки <code>config</code> и <code>fancymenu_data</code> лежат рядом с <code>mods</code>, а не внутри неё.</li>
+      <li>На вопрос о замене файлов ответил «Да» — иначе останутся старые настройки.</li>
     </ol>
-
-    <p class="guide-intro">Пример правильной установки:</p>
-    <pre class="tree">.minecraft
+    <pre class="tree">.minecraft или папка инстанса
+   ├── config
+   ├── fancymenu_data
    └── mods
        ├── create.jar
-       ├── architectury.jar
-       ├── chromeware.jar
-       ├── copycats.jar
-       ├── curios.jar
        └── остальные моды...</pre>
-
-    <p class="guide-note">Неправильно: не создавайте дополнительную папку <code>mods</code> внутри уже существующей. Файлы кладутся прямо в неё.</p>
-    <pre class="tree">.minecraft
-   └── mods
-       └── mods
-           ├── create.jar
-           └── остальные моды...</pre>
+    <p class="guide-note">Вложенная папка <code>mods/mods</code> — ошибка: моды из неё игра не увидит.</p>
   </section>
 
   <section class="card">
     <h2>Запуск NEON INDUSTRIES</h2>
     <ol class="steps">
-      <li>Откройте свой лаунчер и выберите Minecraft 1.21.1.</li>
-      <li>Убедитесь, что выбран NeoForge и используется Java 21.</li>
-      <li>Нажмите «Играть» и дождитесь загрузки игры.</li>
-      <li>Откройте «Сетевая игра» и добавьте адрес сервера NEON INDUSTRIES.</li>
+      <li>Открой лаунчер и выбери профиль Minecraft 1.21.1 с NeoForge.</li>
+      <li>Проверь, что в настройках выбрана Java 21.</li>
+      <li>Нажми «Играть» и дождись главного меню.</li>
+      <li>«Сетевая игра» → «Добавить сервер» → вставь <code>neon-industries.mcsh.gg</code>.</li>
     </ol>
   </section>
 
@@ -731,27 +729,27 @@
 
     <details class="guide-item">
       <summary>Игра вылетает при запуске</summary>
-      <p>Проверьте, все ли файлы из архива находятся в правильной папке, и соответствует ли версия загрузчика требованиям сборки.</p>
+      <p>Проверь, что профиль собран на NeoForge 1.21.1 и Java 21, а папки <code>mods</code>, <code>config</code> и <code>fancymenu_data</code> перенесены целиком.</p>
     </details>
 
     <details class="guide-item">
       <summary>Не удаётся зайти на сервер</summary>
-      <p>Убедитесь, что у вас установлены все обязательные моды и правильная версия NeoForge.</p>
+      <p>Проверь IP <code>neon-industries.mcsh.gg</code> и доступ: он открывается через админа в Discord.</p>
     </details>
 
     <details class="guide-item">
       <summary>В меню нет модов</summary>
-      <p>Проверьте, не оставили ли вы файлы внутри вложенной папки <code>mods/mods</code>.</p>
+      <p>Файлы лежат во вложенной папке <code>mods/mods</code>. Перенеси <code>.jar</code> на уровень выше, прямо в <code>mods</code>.</p>
     </details>
 
     <details class="guide-item">
       <summary>Папки mods нет</summary>
-      <p>Создайте папку <code>mods</code>, название только маленькими буквами.</p>
+      <p>Создай папку <code>mods</code>, название только маленькими буквами.</p>
     </details>
 
     <details class="guide-item">
-      <summary>В архиве несколько папок</summary>
-      <p>Если внутри архива есть отдельная папка <code>mods</code>, откройте её и скопируйте её содержимое в игровую папку <code>mods</code>. Если архив содержит дополнительные папки вроде <code>config</code>, не кладите их в <code>mods</code>: для них предназначены отдельные игровые директории.</p>
+      <summary>Меню и настройки не такие, как на скриншотах</summary>
+      <p>Не перенесены <code>config</code> и <code>fancymenu_data</code>. Они кладутся рядом с <code>mods</code>, а не внутрь неё.</p>
     </details>
   </section>
 
