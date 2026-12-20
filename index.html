@@ -5,19 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>NEON INDUSTRIES</title>
 <style>
-  :root, [data-theme="neon"] {
+  :root, :root[data-theme="neon"] {
     --bg: #0b0f15; --panel: #141a23; --edge: #26303c; --text: #e8eef4; --muted: #8a97a8;
     --accent: #2ee6c8; --accent-deep: #159e88; --on-accent: #052019;
   }
-  [data-theme="copper"] {
+  :root[data-theme="copper"] {
     --bg: #15100a; --panel: #1f1710; --edge: #3a2c1c; --text: #f3ebdc; --muted: #b29a7b;
     --accent: #e0913f; --accent-deep: #a5622a; --on-accent: #241203;
   }
-  [data-theme="magenta"] {
+  :root[data-theme="magenta"] {
     --bg: #120a16; --panel: #1c1122; --edge: #36203f; --text: #f3e8f7; --muted: #aa8fb7;
     --accent: #d95ae0; --accent-deep: #9d34a6; --on-accent: #230623;
   }
-  [data-theme="day"] {
+  :root[data-theme="day"] {
     --bg: #edf1ef; --panel: #ffffff; --edge: #cfd8d4; --text: #1c242b; --muted: #5b6870;
     --accent: #12b39a; --accent-deep: #0b8271; --on-accent: #ffffff;
   }
@@ -230,10 +230,11 @@
 
   .guide-intro { color: var(--muted); margin-bottom: 12px; }
 
-  .guide-item { border: 1px solid var(--edge); border-radius: 8px; padding: 10px 14px; margin-bottom: 8px; }
+  .guide-item { border: 1px solid var(--edge); border-radius: 8px; padding: 0 14px; margin-bottom: 8px; }
   .guide-item summary {
     cursor: pointer; font-weight: 600; list-style: none;
     display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    padding: 11px 0;
   }
   .guide-item summary::-webkit-details-marker { display: none; }
   .guide-item summary::after {
@@ -244,7 +245,8 @@
   .guide-item[open] summary::after { transform: rotate(-135deg); margin-top: 3px; }
   .guide-item { transition: border-color .15s; }
   .guide-item:hover { border-color: var(--muted); }
-  .guide-item[open] summary { margin-bottom: 8px; }
+  .guide-item[open] { padding-bottom: 10px; }
+  .guide-item[open] summary { margin-bottom: 4px; }
   .guide-item p { font-size: .95rem; }
 
   .guide-note {
@@ -347,6 +349,76 @@
   }
   .steps li::before { content: counter(step); color: var(--accent); }
   .rules li::before { content: counter(rule); color: var(--muted); }
+
+  .card.rules-doc { padding: 0; }
+  .rules-doc summary {
+    display: flex; align-items: center; gap: 10px;
+    padding: 24px 28px; cursor: pointer; list-style: none;
+    font-size: 1.15rem; font-weight: 700; user-select: none;
+  }
+  .rules-doc summary::-webkit-details-marker { display: none; }
+  .rules-doc summary:focus-visible { outline: 2px solid var(--accent); outline-offset: -4px; border-radius: 12px; }
+  .rule-chevron { margin-left: auto; flex: none; color: var(--muted); transition: transform .2s ease; }
+  .rules-doc details[open] .rule-chevron { transform: rotate(180deg); }
+  .rule-body { padding: 0 28px 26px; }
+  .rules-doc [hidden] { display: none !important; }
+  @media (max-width: 480px) {
+    .rules-doc summary { padding: 20px 18px; }
+    .rule-body { padding: 0 18px 20px; }
+  }
+
+  .rule-tools { margin-bottom: 20px; }
+  .rule-search {
+    width: 100%; padding: 12px 14px; font: inherit; font-size: 1rem;
+    color: var(--text); background: var(--panel);
+    border: 1px solid var(--edge); border-radius: 10px;
+  }
+  .rule-search::placeholder { color: var(--muted); }
+  @media (max-width: 720px) { .rule-search { padding-right: 64px; } }
+  .rule-search:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .rules-empty { color: var(--muted); padding: 4px 2px 20px; }
+  .rule-badge { flex: none; width: 28px; height: 28px; border-radius: 8px; display: grid; place-items: center; }
+  .rule-mc .rule-badge { background: #3fa34d; }
+  .rule-discord .rule-badge { background: #5865f2; }
+
+  .rules-doc h3 { font-size: .95rem; font-weight: 700; margin: 26px 0 4px; }
+  .rules-doc h3:first-of-type { margin-top: 2px; }
+  .rules-doc h4 { font-size: .9rem; font-weight: 700; margin: 24px 0 6px; }
+  .rules-doc .rule-part { margin-top: 30px; padding-top: 24px; border-top: 1px solid var(--edge); }
+  .rules-doc .rule-part h3 { margin-top: 0; }
+
+  .rules-text { list-style: none; }
+  .rules-text li { position: relative; padding: 8px 0 8px 42px; border-bottom: 1px solid var(--edge); }
+  .rules-text li:last-child { border-bottom: none; }
+  .rules-text li > span {
+    position: absolute; left: 0; top: 8px; width: 32px;
+    color: var(--muted); font-weight: 700; font-variant-numeric: tabular-nums;
+  }
+  @media (max-width: 400px) {
+    .steps li, .rules li { padding-left: 28px; }
+    .rules-text li { padding-left: 36px; }
+    .rules-text li > span { width: 28px; }
+  }
+
+  .rule-note { color: var(--muted); font-size: .9rem; margin-top: 14px; }
+
+  .table-wrap { overflow-x: auto; margin-top: 6px; }
+  .rules-table { width: 100%; min-width: 520px; border-collapse: collapse; font-size: .9rem; }
+  .rules-table th, .rules-table td { padding: 10px 12px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--edge); }
+  .rules-table th { color: var(--muted); font-weight: 600; font-size: .8rem; }
+  .rules-table tbody tr:last-child td { border-bottom: none; }
+
+  @media (max-width: 640px) {
+    .table-wrap { overflow: visible; }
+    .rules-table { display: block; min-width: 0; }
+    .rules-table thead { display: none; }
+    .rules-table tbody, .rules-table tr, .rules-table td { display: block; }
+    .rules-table tr { padding: 12px 0; border-bottom: 1px solid var(--edge); }
+    .rules-table tbody tr:last-child { border-bottom: none; }
+    .rules-table td { padding: 0; border: none; }
+    .rules-table td:first-child { font-weight: 700; margin-bottom: 4px; }
+    .rules-table td + td::before { content: attr(data-label) ": "; color: var(--muted); }
+  }
 
   .discord-card { text-align: center; }
   .res-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
@@ -832,17 +904,131 @@
 
   <div class="panel" id="panel-rules" role="tabpanel" aria-labelledby="tab-rules" hidden>
 
-  <section class="card">
-    <h2>Правила</h2>
-    <ol class="rules">
-      <li>Читы: x-ray, автокликеры и всё в этом духе. Бан без разговоров.</li>
-      <li>Не грифери чужие постройки и не открывай чужие сундуки без спроса.</li>
-      <li>В чате и в голосе без оскорблений и спама.</li>
-      <li>Не строй у чужой базы или у спавна без разрешения.</li>
-      <li>Баги сообщай в Discord. За использование чужих багов наказание строже.</li>
-      <li>Решения админов не обсуждаются на сервере. Спорное решаем через тикеты в Discord.</li>
-    </ol>
+  <div class="rule-tools">
+    <input class="rule-search" id="rules-search" type="search" placeholder="Поиск по правилам" aria-label="Поиск по правилам" autocomplete="off">
+  </div>
+
+  <section class="card rules-doc rule-mc">
+    <details open>
+      <summary>
+      <span class="rule-badge" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12v9M12 12l8-4.5M12 12L4 7.5"/></svg>
+      </span>
+      Minecraft
+        <svg class="rule-chevron" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+      </summary>
+      <div class="rule-body">
+
+    <h3>1. Постройки и приваты</h3>
+    <ul class="rules-text">
+      <li><span>1.1</span>Запрещено разрушать, ломать, изменять и заменять чужие постройки, а также красть из них вещи, даже если они не приватные.</li>
+      <li><span>1.2</span>Запрещено строить внутри чужих построек и в радиусе 50 блоков от них без разрешения владельца. Разрешение должно быть однозначным (в чате или в Discord).</li>
+      <li><span>1.3</span>Запрещено ломать приваты, обходить их через баги, лаву, воду, поршни, TNT и т.п.</li>
+      <li><span>1.4</span>Запрещено загрязнять чужую территорию: лава, вода, мусорные блоки, спавнеры, фермы мобов.</li>
+      <li><span>1.5</span>Если постройка заброшена, нужно подать заявку администрации. Самовольно её не трогать.</li>
+      <li><span>1.6</span>Запрещены лаг-машины, дюпы и использование багов. О найденном баге нужно сообщить администрации.</li>
+    </ul>
+
+    <h3>2. PvP и убийства</h3>
+    <ul class="rules-text">
+      <li><span>2.1</span>Убийство игрока допустимо только с его согласия (дуэль, ивент) или в зоне, где PvP разрешён.</li>
+      <li><span>2.2</span>Систематическое убийство одних и тех же игроков, а также спавнкилл, ловушки и убийство новичков запрещены.</li>
+      <li><span>2.3</span>Запрещено красть или уничтожать выпавшие после смерти вещи другого игрока.</li>
+      <li><span>2.4</span>Запрещено доводить игрока до смерти косвенно (ловушки, мобы, лава) без его согласия.</li>
+    </ul>
+
+    <h3>3. Общение и поведение</h3>
+    <ul class="rules-text">
+      <li><span>3.1</span>Оскорбления, унижения, угрозы, травля, национализм, дискриминация запрещены в игре и в Discord.</li>
+      <li><span>3.2</span>Запрещены спам, флуд, капс, реклама других серверов и проектов.</li>
+      <li><span>3.3</span>Запрещены обман и мошенничество при обмене и торговле.</li>
+      <li><span>3.4</span>Запрещено провоцировать других игроков на конфликт.</li>
+      <li><span>3.5</span>Конфликты решаются через администрацию. Самосуд запрещён.</li>
+    </ul>
+
+    <h3>4. Читы и моды</h3>
+    <ul class="rules-text">
+      <li><span>4.1</span>Запрещены читы, X-Ray, автокликеры, макросы с преимуществом и любые клиентские моды, дающие несправедливое преимущество.</li>
+      <li><span>4.2</span>Разрешены только моды, одобренные администрацией (карты, шейдеры, оптимизация и т.п.).</li>
+      <li><span>4.3</span>Запрещено использовать несколько аккаунтов для обхода наказаний или получения преимуществ.</li>
+    </ul>
+
+    <h3>5. Наказания игроков</h3>
+    <div class="table-wrap">
+      <table class="rules-table">
+        <thead>
+          <tr><th>Нарушение</th><th>Первый раз</th><th>Повтор</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Оскорбления, спам</td><td data-label="Первый раз">Мут 1 день</td><td data-label="Повтор">Мут 7 дней, затем бан</td></tr>
+          <tr><td>Убийства игроков</td><td data-label="Первый раз">Предупреждение + возврат вещей</td><td data-label="Повтор">Бан 3 дня, затем 14 дней</td></tr>
+          <tr><td>Постройка рядом без разрешения</td><td data-label="Первый раз">Снос + предупреждение</td><td data-label="Повтор">Бан 3 дня</td></tr>
+          <tr><td>Грифинг, кража</td><td data-label="Первый раз">Откат + бан 14 дней</td><td data-label="Повтор">Перманентный бан</td></tr>
+          <tr><td>Читы, дюп, обход бана</td><td data-label="Первый раз">Перманентный бан</td><td data-label="Повтор">—</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="rule-note">Администрация может ужесточить наказание в зависимости от тяжести нарушения. Весь ущерб по возможности откатывается.</p>
+
+    <div class="rule-part">
+      <h3>Правила для администрации</h3>
+      <p class="rule-note">Администратор отвечает строже, чем обычный игрок: его проступки наказываются в 2 раза жёстче.</p>
+      <ul class="rules">
+        <li>Запрещено использовать права администратора для личной выгоды (вещи, ресурсы, телепорты, creative в личных целях).</li>
+        <li>Запрещено разрушать, изменять или копировать постройки игроков без решения администрации и записи в логе.</li>
+        <li>Запрещено выдавать вещи, привилегии и ресурсы себе, друзьям или за плату.</li>
+        <li>Запрещено наказывать игроков без доказательств (скриншот, запись, логи CoreProtect) и по личной неприязни.</li>
+        <li>Запрещено оскорблять игроков и участвовать в конфликтах. Администратор должен сохранять нейтралитет.</li>
+        <li>Запрещено разглашать личные данные игроков, IP, переписки и внутренние обсуждения.</li>
+        <li>Запрещено передавать доступ к аккаунту и консоли другим лицам.</li>
+        <li>Все наказания и откаты нужно фиксировать (кто, кого, за что, когда).</li>
+        <li>Если у администратора конфликт интересов, он передаёт дело другому админу.</li>
+      </ul>
+
+      <h4>Наказания администраторов</h4>
+      <div class="table-wrap">
+        <table class="rules-table">
+          <thead>
+            <tr><th>Нарушение</th><th>Наказание</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Оскорбления, необоснованный мут/бан</td><td data-label="Наказание">Предупреждение, затем снятие с должности</td></tr>
+            <tr><td>Нарушение правил игроков (убийства, постройки и т.п.)</td><td data-label="Наказание">Наказание ×2 и понижение</td></tr>
+            <tr><td>Злоупотребление правами, выдача вещей</td><td data-label="Наказание">Снятие с должности + откат + бан</td></tr>
+            <tr><td>Грифинг, кража, слив данных, передача доступа</td><td data-label="Наказание">Перманентный бан без обжалования</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+      </div>
+    </details>
   </section>
+
+  <section class="card rules-doc rule-discord">
+    <details open>
+      <summary>
+      <span class="rule-badge" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="#fff"><path d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.865-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.058a.082.082 0 0 0 .031.056 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.291.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
+      </span>
+      Discord
+        <svg class="rule-chevron" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+      </summary>
+      <div class="rule-body">
+
+    <ol class="rules">
+      <li>Уважайте всех участников. Оскорбления, травля, дискриминация запрещены.</li>
+      <li>Запрещены спам, флуд, реклама, ссылки на сторонние серверы без разрешения.</li>
+      <li>Запрещён контент 18+, шок-контент, пиратство, читы и вредоносные ссылки.</li>
+      <li>Пишите в нужных каналах. Жалобы подавать только в канал или тикет жалоб с доказательствами.</li>
+      <li>Запрещены деанон, публикация личных данных и слив переписок.</li>
+      <li>Нельзя выдавать себя за администрацию.</li>
+      <li>Не оспаривайте решения администрации в общих каналах, для этого есть тикеты.</li>
+    </ol>
+    <p class="rule-note">Наказания: предупреждение → мут → бан. За угрозы, слив данных и вредоносные ссылки — сразу бан.</p>
+      </div>
+    </details>
+  </section>
+  <p class="rules-empty" id="rules-empty" hidden>Ничего не найдено. Попробуй другое слово.</p>
 
   </div>
 
@@ -1139,6 +1325,104 @@
   if (still) draw(); else loop();
   })();
 
+  (function () {
+    var input = document.getElementById('rules-search');
+    var empty = document.getElementById('rules-empty');
+    if (!input) return;
+    var cards = Array.prototype.slice.call(document.querySelectorAll('.rules-doc'));
+    var savedOpen = null;
+
+    function norm(s) { return s.toLowerCase().replace(/ё/g, 'е'); }
+
+    // Split a container into heading + items groups and filter each item by query
+    function filterRoot(root, q) {
+      var groups = [];
+      var cur = { head: null, items: [] };
+      Array.prototype.forEach.call(root.children, function (el) {
+        if (el.classList.contains('rule-part')) {
+          if (cur.head || cur.items.length) groups.push(cur);
+          groups.push({ part: el });
+          cur = { head: null, items: [] };
+        } else if (el.tagName === 'H3' || el.tagName === 'H4') {
+          if (cur.head || cur.items.length) groups.push(cur);
+          cur = { head: el, items: [] };
+        } else {
+          cur.items.push(el);
+        }
+      });
+      if (cur.head || cur.items.length) groups.push(cur);
+
+      var any = false;
+      groups.forEach(function (g) {
+        if (g.part) {
+          var partHit = filterRoot(g.part, q);
+          g.part.hidden = !partHit;
+          if (partHit) any = true;
+          return;
+        }
+        var headHit = !!g.head && norm(g.head.textContent).indexOf(q) !== -1;
+        var shown = 0;
+        g.items.forEach(function (item) {
+          if (item.classList.contains('table-wrap')) {
+            var rowHits = 0;
+            Array.prototype.forEach.call(item.querySelectorAll('tbody tr'), function (tr) {
+              var rowHit = headHit || norm(tr.textContent).indexOf(q) !== -1;
+              tr.hidden = !rowHit;
+              if (rowHit) rowHits++;
+            });
+            item.hidden = rowHits === 0;
+            if (rowHits) { shown += rowHits; any = true; }
+          } else if (item.tagName === 'UL' || item.tagName === 'OL') {
+            var liHits = 0;
+            Array.prototype.forEach.call(item.children, function (li) {
+              var liHit = headHit || norm(li.textContent).indexOf(q) !== -1;
+              li.hidden = !liHit;
+              if (liHit) liHits++;
+            });
+            item.hidden = liHits === 0;
+            if (liHits) { shown += liHits; any = true; }
+          } else {
+            var textHit = headHit || norm(item.textContent).indexOf(q) !== -1;
+            item.hidden = !textHit;
+            if (textHit) { shown++; any = true; }
+          }
+        });
+        if (g.head) g.head.hidden = shown === 0;
+      });
+      return any;
+    }
+
+    function resetAll() {
+      cards.forEach(function (card) {
+        card.hidden = false;
+        Array.prototype.forEach.call(card.querySelectorAll('[hidden]'), function (el) { el.hidden = false; });
+      });
+      empty.hidden = true;
+    }
+
+    input.addEventListener('input', function () {
+      var q = norm(input.value.trim());
+      if (!q) {
+        resetAll();
+        if (savedOpen) {
+          cards.forEach(function (card, i) { card.querySelector('details').open = savedOpen[i]; });
+          savedOpen = null;
+        }
+        return;
+      }
+      if (!savedOpen) {
+        savedOpen = cards.map(function (card) { return card.querySelector('details').open; });
+      }
+      cards.forEach(function (card) { card.querySelector('details').open = true; });
+      var total = 0;
+      cards.forEach(function (card) {
+        var hit = filterRoot(card.querySelector('.rule-body'), q);
+        card.hidden = !hit;
+        if (hit) total++;
+      });
+      empty.hidden = total > 0;
+    });
+  })();
 </script>
 
 </body>
