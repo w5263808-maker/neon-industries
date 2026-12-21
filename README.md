@@ -18,7 +18,7 @@ Minecraft 1.21.1, NeoForge, Chromeware (Create по желанию), modded surv
 
 - `index.html` — основной сайт (вкладки «Главное», «Моды», «Правила», 4 темы оформления)
 - `new-year.html` — праздничный режим (гирлянда, снег, золотые маркеры)
-- `mods.zip` — локальный архив сборки; в git не коммитится (см. `.gitignore`), в релиз выкладывается как `NEON_INDUSTRIES_3.1.zip`
+- `mods.zip` — локальный архив сборки; в git не коммитится (см. `.gitignore`), в релиз выкладывается как `NEON_INDUSTRIES_3.2.zip`
 
 ## Как обновить сайт
 
@@ -29,5 +29,5 @@ Minecraft 1.21.1, NeoForge, Chromeware (Create по желанию), modded surv
 
 ## Как выложить новую сборку
 
-1. Создай новый релиз (вкладка Releases → «Draft a new release») и прикрепи `NEON_INDUSTRIES_3.1.zip`.
+1. Создай новый релиз (вкладка Releases → «Draft a new release») и прикрепи `NEON_INDUSTRIES_3.2.zip`.
 2. Обнови ссылку в кнопке «Скачать сборку» на обеих страницах (или поменяй цель у существующей ссылки).
