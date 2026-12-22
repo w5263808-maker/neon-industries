@@ -19,7 +19,7 @@ Minecraft 1.21.1, NeoForge, Chromeware (Create по желанию), modded surv
 
 - `index.html` — основной сайт (вкладки «Главное», «Моды», «Правила», 4 темы оформления)
 - `new-year.html` — праздничный режим (гирлянда, снег, золотые маркеры)
-- `launcher.html` — страница выбора лаунчера: Windows (`NeonLauncher-Setup.exe`), Linux, macOS Intel, macOS Apple Silicon (бета), SHA-256 для проверки
+- `launcher.html` — страница выбора лаунчера: Windows (`NeonLauncher-Setup.exe`), Linux, macOS Intel, macOS Apple Silicon (бета), SHA-256 и ссылки на проверку VirusTotal, предупреждение о ложных срабатываниях
 - `mods.zip` — локальный архив сборки; в git не коммитится (см. `.gitignore`), в релиз выкладывается как `NEON_INDUSTRIES_3.3.zip`
 
 ## Как обновить сайт
