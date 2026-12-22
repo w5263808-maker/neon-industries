@@ -12,12 +12,14 @@ Minecraft 1.21.1, NeoForge, Chromeware (Create по желанию), modded surv
 - **Короткая ссылка на сайт:** https://clck.ru/3XbJdf
 - **Короткая ссылка на новогодний режим:** https://clck.ru/3XbJdi
 - **Сборка модов (релиз v1.0):** https://github.com/w5263808-maker/neon-industries/releases/tag/v1.0
+- **Лаунчер (бета):** https://github.com/w5263808-maker/neon-industries/releases/tag/launcher-beta
 - **Discord:** https://discord.gg/xafEGEjS8u
 
 ## Структура
 
 - `index.html` — основной сайт (вкладки «Главное», «Моды», «Правила», 4 темы оформления)
 - `new-year.html` — праздничный режим (гирлянда, снег, золотые маркеры)
+- `launcher.html` — страница выбора лаунчера: Windows, Linux, macOS Intel, macOS Apple Silicon (бета)
 - `mods.zip` — локальный архив сборки; в git не коммитится (см. `.gitignore`), в релиз выкладывается как `NEON_INDUSTRIES_3.3.zip`
 
 ## Как обновить сайт
@@ -25,7 +27,7 @@ Minecraft 1.21.1, NeoForge, Chromeware (Create по желанию), modded surv
 1. Отредактируй HTML-файлы локально.
 2. `git add -A && git commit -m "описание" && git push`
 3. GitHub Pages пересоберёт сайт за ~минуту.
-4. Зеркало на Cloudflare Pages обнови вручную: `mkdir -p /tmp/cf-pages && cp index.html new-year.html /tmp/cf-pages/ && npx wrangler pages deploy /tmp/cf-pages --project-name neon-industries --branch main`
+4. Зеркало на Cloudflare Pages обнови вручную: `mkdir -p /tmp/cf-pages && cp index.html new-year.html launcher.html /tmp/cf-pages/ && npx wrangler pages deploy /tmp/cf-pages --project-name neon-industries --branch main`
 
 ## Как выложить новую сборку
 

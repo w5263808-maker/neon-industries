@@ -132,6 +132,22 @@
   .btn-big:hover { filter: brightness(1.1); }
   .btn-big:focus-visible { outline: 2px solid var(--text); outline-offset: -4px; }
 
+  .btn-alt {
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    width: 100%; margin-top: 10px; padding: 13px 18px;
+    background: transparent; color: var(--text); text-decoration: none;
+    border: 1px solid var(--edge); border-radius: 8px;
+    font-weight: 800; font-size: .92rem; letter-spacing: 1px; text-transform: uppercase;
+    transition: border-color .15s, color .15s;
+  }
+  .btn-alt:hover { border-color: var(--accent); color: var(--accent); }
+  .btn-alt:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .beta {
+    display: inline-block; padding: 1px 6px; border: 1px solid currentColor; border-radius: 4px;
+    font-size: .62rem; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase;
+    color: var(--accent); vertical-align: middle;
+  }
+
   #menu-view:not([hidden]) .hero-kicker,
   #menu-view:not([hidden]) .hero-title,
   #menu-view:not([hidden]) .hero-sub,
@@ -560,6 +576,7 @@
       <div class="info-row"><span class="info-label">Загрузчик</span><span class="info-value">NeoForge</span></div>
       <div class="info-row"><span class="info-label">Формат</span><span class="info-value">Modded Survival</span></div>
       <a class="btn-big" href="https://github.com/w5263808-maker/neon-industries/releases/download/v1.0/NEON_INDUSTRIES_3.3.zip">Скачать сборку</a>
+      <a class="btn-alt" href="launcher.html" target="_blank" rel="noopener">Скачать лаунчер <span class="beta">бета</span></a>
     </aside>
   </div>
 </section>
@@ -614,6 +631,11 @@
     <div class="info-row">
       <span class="info-label">Сборка</span>
       <a class="btn" id="modpack-btn" href="https://github.com/w5263808-maker/neon-industries/releases/download/v1.0/NEON_INDUSTRIES_3.3.zip">Скачать сборку</a>
+    </div>
+
+    <div class="info-row">
+      <span class="info-label">Лаунчер <span class="beta">бета</span></span>
+      <a class="btn" href="launcher.html" target="_blank" rel="noopener">Скачать</a>
     </div>
   </section>
 
