@@ -73,12 +73,6 @@
   .dl-row:last-child { border-bottom: none; }
   .dl-os { font-weight: 700; }
   .dl-meta { color: var(--muted); font-size: .88rem; margin-top: 2px; word-break: break-word; }
-  .vt-link {
-    display: inline-block; margin-top: 4px; font-size: .82rem;
-    color: var(--accent); text-decoration: none;
-  }
-  .vt-link:hover { text-decoration: underline; }
-  .vt-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
   .dl-btn {
     flex: none; display: inline-block; padding: 9px 20px;
@@ -140,32 +134,28 @@
       <li class="dl-row">
         <div>
           <div class="dl-os">Windows</div>
-          <div class="dl-meta">NeonLauncher-Setup.exe · 19,5 МБ</div>
-          <a class="vt-link" href="https://www.virustotal.com/gui/file/d0234e6e4462c74917b628cc56776201ef8770f4c94041a54b797446df3ce558" target="_blank" rel="noopener">Проверка VirusTotal</a>
+          <div class="dl-meta">NeonLauncher-Setup.exe · 20,6 МБ</div>
         </div>
         <a class="dl-btn" href="https://github.com/w5263808-maker/neon-industries/releases/download/launcher-beta/NeonLauncher-Setup.exe">Скачать</a>
       </li>
       <li class="dl-row">
         <div>
           <div class="dl-os">Linux</div>
-          <div class="dl-meta">NeonLauncher-linux.tar.gz · 37,6 МБ</div>
-          <a class="vt-link" href="https://www.virustotal.com/gui/file/831539799f4841239873410671c06c93a150f0096118a70f7c77e0c098835cc1" target="_blank" rel="noopener">Проверка VirusTotal</a>
+          <div class="dl-meta">NeonLauncher-linux.tar.gz · 39,2 МБ</div>
         </div>
         <a class="dl-btn" href="https://github.com/w5263808-maker/neon-industries/releases/download/launcher-beta/NeonLauncher-linux.tar.gz">Скачать</a>
       </li>
       <li class="dl-row">
         <div>
           <div class="dl-os">macOS Intel</div>
-          <div class="dl-meta">NeonLauncher-mac-intel.dmg · 25,2 МБ</div>
-          <a class="vt-link" href="https://www.virustotal.com/gui/file/75f0ae58e73fce45bc9fb004e4d23100f4e2fc37cd7fc982e4c9a76165335532" target="_blank" rel="noopener">Проверка VirusTotal</a>
+          <div class="dl-meta">NeonLauncher-mac-intel.dmg · 30,8 МБ</div>
         </div>
         <a class="dl-btn" href="https://github.com/w5263808-maker/neon-industries/releases/download/launcher-beta/NeonLauncher-mac-intel.dmg">Скачать</a>
       </li>
       <li class="dl-row">
         <div>
           <div class="dl-os">macOS Apple Silicon</div>
-          <div class="dl-meta">NeonLauncher-mac-apple-silicon.dmg · 27,7 МБ</div>
-          <a class="vt-link" href="https://www.virustotal.com/gui/file/14a08fbea48849adf0b89e77507d0745cf237a03353ffe1041eac71f9d2d5b7b" target="_blank" rel="noopener">Проверка VirusTotal</a>
+          <div class="dl-meta">NeonLauncher-mac-apple-silicon.dmg · 29,3 МБ</div>
         </div>
         <a class="dl-btn" href="https://github.com/w5263808-maker/neon-industries/releases/download/launcher-beta/NeonLauncher-mac-apple-silicon.dmg">Скачать</a>
       </li>
@@ -173,15 +163,15 @@
   </section>
 
   <p class="note">Бета: возможны ошибки. О проблемах пиши в <a href="https://discord.gg/xafEGEjS8u" target="_blank" rel="noopener">Discord</a>.</p>
-  <p class="note">Windows может показать предупреждение SmartScreen, а антивирусы — ругаться на файл: он без цифровой подписи, поэтому возможны ложные срабатывания. Нажми «Подробнее» → «Всё равно запустить». Если сомневаешься — проверь файл на VirusTotal (ссылки рядом с файлами) и сверь SHA-256 ниже.</p>
+  <p class="note">Windows может показать предупреждение SmartScreen, а антивирусы — ругаться на файл: он без цифровой подписи, поэтому возможны ложные срабатывания. Нажми «Подробнее» → «Всё равно запустить». На macOS приложение тоже без подписи: открой его через правую кнопку мыши → «Открыть». Если сомневаешься — сверь SHA-256 ниже.</p>
 
   <details class="sha">
     <summary>Контрольные суммы SHA-256</summary>
     <ul class="sha-list">
-      <li><span>NeonLauncher-Setup.exe</span><code>d0234e6e4462c74917b628cc56776201ef8770f4c94041a54b797446df3ce558</code></li>
-      <li><span>NeonLauncher-linux.tar.gz</span><code>831539799f4841239873410671c06c93a150f0096118a70f7c77e0c098835cc1</code></li>
-      <li><span>NeonLauncher-mac-intel.dmg</span><code>75f0ae58e73fce45bc9fb004e4d23100f4e2fc37cd7fc982e4c9a76165335532</code></li>
-      <li><span>NeonLauncher-mac-apple-silicon.dmg</span><code>14a08fbea48849adf0b89e77507d0745cf237a03353ffe1041eac71f9d2d5b7b</code></li>
+      <li><span>NeonLauncher-Setup.exe</span><code>67d168071833524f7b0b79eb486f87e5aee5998fa07fffa1acf22483e60b5b7d</code></li>
+      <li><span>NeonLauncher-linux.tar.gz</span><code>6e208a50a3be1ffdece5f25cf5d3969a6b371056d80b807834df27dea5359bf9</code></li>
+      <li><span>NeonLauncher-mac-intel.dmg</span><code>817b121c3781190c75fdec3b31ac9d67239bc472be0c655bc73c408942114d84</code></li>
+      <li><span>NeonLauncher-mac-apple-silicon.dmg</span><code>17105d215c30048233249075b62437f7e522929d8347725f888dd77e094b3eed</code></li>
     </ul>
   </details>
 </main>
