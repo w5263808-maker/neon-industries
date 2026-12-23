@@ -12,11 +12,12 @@ Minecraft 26.3, Paper, ванильное выживание без модов.
 - **Короткая ссылка на сайт:** https://clck.ru/3XbJdf
 - **Короткая ссылка на новогодний режим:** https://clck.ru/3XbJdi
 - **Лаунчер (бета, страница):** https://w5263808-maker.github.io/neon-industries/launcher.html
+- **Карта мира (BlueMap):** https://neon-industries-map.pages.dev/ — HTTPS-прокси к BlueMap на сервере, встроена во вкладку «Карта» на сайте
 - **Discord:** https://discord.gg/xafEGEjS8u
 
 ## Структура
 
-- `index.html` — основной сайт (вкладки «Главное», «Правила», 4 темы оформления)
+- `index.html` — основной сайт (вкладки «Главное», «Правила», «Карта», 4 темы оформления)
 - `new-year.html` — праздничный режим (гирлянда, снег, золотые маркеры)
 - `launcher.html` — отдельная страница лаунчера для старой версии 1.21.1 NeoForge: Windows (`NeonLauncher-Setup.exe`), Linux, macOS Intel, macOS Apple Silicon (бета), SHA-256 и ссылки на проверку VirusTotal; с основного сайта не ссылается
 - `mods.zip` — локальный архив старой сборки модов; в git не коммитится (см. `.gitignore`)

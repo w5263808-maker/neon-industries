@@ -325,6 +325,20 @@
   }
   .card h2 { font-size: 1.15rem; font-weight: 700; margin-bottom: 16px; }
 
+  .card.map-card { padding: 0; overflow: hidden; }
+  .map-head { padding: 20px 24px 16px; border-bottom: 1px solid var(--edge); }
+  .map-head h2 { margin-bottom: 4px; }
+  .map-head p { color: var(--muted); font-size: .92rem; }
+  .map-box { position: relative; height: min(72vh, 680px); min-height: 360px; background: var(--bg); }
+  .map-box iframe { display: block; width: 100%; height: 100%; border: 0; }
+  .map-box iframe[hidden] { display: none; }
+  .map-placeholder {
+    height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 6px; padding: 28px 20px; text-align: center; color: var(--muted);
+  }
+  .map-placeholder strong { color: var(--text); font-size: 1.05rem; }
+  .map-placeholder[hidden] { display: none; }
+
   .feature { padding: 12px 0; border-bottom: 1px solid var(--edge); }
   .feature:last-child { border-bottom: none; padding-bottom: 0; }
   .feature h3 { font-size: 1rem; font-weight: 600; }
@@ -493,6 +507,9 @@
     .btn { padding: 11px 18px; }
     .tab-btn { padding: 12px 14px 14px; }
     .card { padding: 20px 18px; }
+    .card.map-card { padding: 0; }
+    .map-head { padding: 16px 18px 12px; }
+    .map-box { height: min(68vh, 560px); min-height: 320px; }
     .close-btn { width: 44px; height: 44px; }
     .switch { width: 54px; height: 30px; border-radius: 15px; }
     .switch .knob { width: 24px; height: 24px; }
@@ -571,6 +588,7 @@
   <nav class="tabs" role="tablist" aria-label="Разделы сайта">
     <button class="tab-btn" role="tab" id="tab-main" data-tab="main" aria-selected="true" aria-controls="panel-main">Главное</button>
     <button class="tab-btn" role="tab" id="tab-rules" data-tab="rules" aria-selected="false" aria-controls="panel-rules" tabindex="-1">Правила</button>
+    <button class="tab-btn" role="tab" id="tab-map" data-tab="map" aria-selected="false" aria-controls="panel-map" tabindex="-1">Карта</button>
   <span class="tab-ind" aria-hidden="true"></span>
   </nav>
 
@@ -749,6 +767,24 @@
 
   </div>
 
+  <div class="panel" id="panel-map" role="tabpanel" aria-labelledby="tab-map" hidden>
+
+  <section class="card map-card">
+    <div class="map-head">
+      <h2>Карта мира</h2>
+      <p>BlueMap показывает мир сервера прямо в браузере.</p>
+    </div>
+    <div class="map-box">
+      <iframe id="map-frame" title="BlueMap — карта мира NEON INDUSTRIES" allowfullscreen loading="lazy" hidden></iframe>
+      <div class="map-placeholder" id="map-placeholder">
+        <strong>Карта скоро появится</strong>
+        <p>BlueMap ещё не подключён.</p>
+      </div>
+    </div>
+  </section>
+
+  </div>
+
 </main>
 
 <footer class="wrap">NEON INDUSTRIES. С Новым годом! Зеркало: <a href="https://neon-industries.pages.dev">neon-industries.pages.dev</a></footer>
@@ -833,7 +869,17 @@
     var ind = nav.querySelector('.tab-ind');
     var menu = document.getElementById('menu-view');
     var site = document.getElementById('site');
-    var ids = ['main', 'rules'];
+    var ids = ['main', 'rules', 'map'];
+    var BLUEMAP_URL = 'https://neon-industries-map.pages.dev/'; // HTTPS proxy to BlueMap (сервер слушает http://57.129.18.222:10509)
+
+    function ensureMap() {
+      var frame = document.getElementById('map-frame');
+      var placeholder = document.getElementById('map-placeholder');
+      if (!frame || !placeholder || !BLUEMAP_URL) return;
+      if (!frame.getAttribute('src')) frame.src = BLUEMAP_URL;
+      frame.hidden = false;
+      placeholder.hidden = true;
+    }
 
     function place() {
       var cur = buttons.filter(function (b) { return b.getAttribute('aria-selected') === 'true'; })[0];
@@ -848,6 +894,7 @@
         b.tabIndex = on ? 0 : -1;
       });
       panels.forEach(function (p) { p.hidden = p.id !== 'panel-' + id; });
+      if (id === 'map') ensureMap();
     }
     function show(view) {
       if (view === 'menu') {
