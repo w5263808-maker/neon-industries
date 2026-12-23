@@ -1,7 +1,7 @@
 # NEON INDUSTRIES
 
 Сайт Minecraft-сервера **NEON INDUSTRIES**.
-Minecraft 1.21.1, NeoForge, Chromeware (Create по желанию), modded survival.
+Minecraft 26.3, Paper, ванильное выживание без модов.
 
 ## Ссылки
 
@@ -11,16 +11,15 @@ Minecraft 1.21.1, NeoForge, Chromeware (Create по желанию), modded surv
 - **Новогодний режим на зеркале:** https://neon-industries.pages.dev/new-year.html
 - **Короткая ссылка на сайт:** https://clck.ru/3XbJdf
 - **Короткая ссылка на новогодний режим:** https://clck.ru/3XbJdi
-- **Сборка модов (релиз v1.0):** https://github.com/w5263808-maker/neon-industries/releases/tag/v1.0
-- **Лаунчер (бета):** https://github.com/w5263808-maker/neon-industries/releases/tag/launcher-beta
+- **Лаунчер (бета, страница):** https://w5263808-maker.github.io/neon-industries/launcher.html
 - **Discord:** https://discord.gg/xafEGEjS8u
 
 ## Структура
 
-- `index.html` — основной сайт (вкладки «Главное», «Моды», «Правила», 4 темы оформления)
+- `index.html` — основной сайт (вкладки «Главное», «Правила», 4 темы оформления)
 - `new-year.html` — праздничный режим (гирлянда, снег, золотые маркеры)
-- `launcher.html` — страница выбора лаунчера: Windows (`NeonLauncher-Setup.exe`), Linux, macOS Intel, macOS Apple Silicon (бета), SHA-256 и ссылки на проверку VirusTotal, предупреждение о ложных срабатываниях
-- `mods.zip` — локальный архив сборки; в git не коммитится (см. `.gitignore`), в релиз выкладывается как `NEON_INDUSTRIES_3.3.zip`
+- `launcher.html` — отдельная страница лаунчера для старой версии 1.21.1 NeoForge: Windows (`NeonLauncher-Setup.exe`), Linux, macOS Intel, macOS Apple Silicon (бета), SHA-256 и ссылки на проверку VirusTotal; с основного сайта не ссылается
+- `mods.zip` — локальный архив старой сборки модов; в git не коммитится (см. `.gitignore`)
 
 ## Как обновить сайт
 
@@ -28,9 +27,3 @@ Minecraft 1.21.1, NeoForge, Chromeware (Create по желанию), modded surv
 2. `git add -A && git commit -m "описание" && git push`
 3. GitHub Pages пересоберёт сайт за ~минуту.
 4. Зеркало на Cloudflare Pages обнови вручную: `mkdir -p /tmp/cf-pages && cp index.html new-year.html launcher.html /tmp/cf-pages/ && npx wrangler pages deploy /tmp/cf-pages --project-name neon-industries --branch main`
-
-## Как выложить новую сборку
-
-1. Создай новый релиз (вкладка Releases → «Draft a new release») и прикрепи `NEON_INDUSTRIES_3.3.zip`.
-2. Обнови ссылку в кнопке «Скачать сборку» на обеих страницах (или поменяй цель у существующей ссылки).
-3. Обнови описание релиза на GitHub: новость об обновлении (что добавлено, обновлено, убрано). Это основное место для новостей сборки.

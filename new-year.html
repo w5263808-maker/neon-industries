@@ -414,6 +414,10 @@
     position: absolute; left: 0; top: 8px; width: 32px;
     color: var(--muted); font-weight: 700; font-variant-numeric: tabular-nums;
   }
+  .rules-plain li { padding-left: 18px; }
+  .rules-plain li::before {
+    content: "—"; position: absolute; left: 0; top: 8px; color: var(--muted);
+  }
   @media (max-width: 400px) {
     .steps li, .rules li { padding-left: 28px; }
     .rules-text li { padding-left: 36px; }
@@ -540,14 +544,13 @@
 <section id="menu-view" aria-label="Главное меню">
   <div class="menu-inner">
     <div>
-      <p class="hero-kicker">Модовый сервер Minecraft</p>
+      <p class="hero-kicker">Сервер Minecraft на Paper</p>
       <h1 class="hero-title"><span>Neon</span><span class="line2">Industries</span></h1>
-      <p class="hero-sub">Chromeware, Java 1.21.1</p>
+      <p class="hero-sub">Minecraft 26.3, Paper</p>
       <ul class="menu-list">
         <li style="--i:0"><button class="menu-item" type="button" data-go="main"><span class="num">01</span>Главное</button></li>
-        <li style="--i:1"><button class="menu-item" type="button" data-go="mods"><span class="num">02</span>Моды</button></li>
-        <li style="--i:2"><button class="menu-item" type="button" data-go="rules"><span class="num">03</span>Правила</button></li>
-        <li style="--i:3"><a class="menu-item ext" href="https://discord.gg/xafEGEjS8u" target="_blank" rel="noopener"><span class="num">04</span>Discord</a></li>
+        <li style="--i:1"><button class="menu-item" type="button" data-go="rules"><span class="num">02</span>Правила</button></li>
+        <li style="--i:2"><a class="menu-item ext" href="https://discord.gg/xafEGEjS8u" target="_blank" rel="noopener"><span class="num">03</span>Discord</a></li>
       </ul>
     </div>
     <aside class="play">
@@ -556,11 +559,9 @@
         <span class="menu-ip">neon-industries.mcsh.gg</span>
         <button class="btn" type="button" data-copy="neon-industries.mcsh.gg">Скопировать</button>
       </div>
-      <div class="info-row"><span class="info-label">Minecraft</span><span class="info-value">1.21.1</span></div>
-      <div class="info-row"><span class="info-label">Загрузчик</span><span class="info-value">NeoForge</span></div>
-      <div class="info-row"><span class="info-label">Формат</span><span class="info-value">Modded Survival</span></div>
-      <a class="btn-big" href="https://github.com/w5263808-maker/neon-industries/releases/download/v1.0/NEON_INDUSTRIES_3.3.zip">Скачать сборку</a>
-      <a class="btn-alt" href="launcher.html" target="_blank" rel="noopener">Скачать лаунчер <span class="beta">бета</span></a>
+      <div class="info-row"><span class="info-label">Minecraft</span><span class="info-value">26.3</span></div>
+      <div class="info-row"><span class="info-label">Ядро</span><span class="info-value">Paper</span></div>
+      <div class="info-row"><span class="info-label">Формат</span><span class="info-value">Survival</span></div>
     </aside>
   </div>
 </section>
@@ -569,7 +570,6 @@
 
   <nav class="tabs" role="tablist" aria-label="Разделы сайта">
     <button class="tab-btn" role="tab" id="tab-main" data-tab="main" aria-selected="true" aria-controls="panel-main">Главное</button>
-    <button class="tab-btn" role="tab" id="tab-mods" data-tab="mods" aria-selected="false" aria-controls="panel-mods" tabindex="-1">Моды</button>
     <button class="tab-btn" role="tab" id="tab-rules" data-tab="rules" aria-selected="false" aria-controls="panel-rules" tabindex="-1">Правила</button>
   <span class="tab-ind" aria-hidden="true"></span>
   </nav>
@@ -589,55 +589,33 @@
 
     <div class="info-row">
       <span class="info-label">Minecraft</span>
-      <span class="info-value">1.21.1</span>
+      <span class="info-value">26.3</span>
     </div>
 
     <div class="info-row">
-      <span class="info-label">Загрузчик</span>
-      <span class="info-value">NeoForge</span>
-    </div>
-
-    <div class="info-row">
-      <span class="info-label">Основа</span>
-      <span class="info-value">Chromeware</span>
+      <span class="info-label">Ядро</span>
+      <span class="info-value">Paper</span>
     </div>
 
     <div class="info-row">
       <span class="info-label">Формат</span>
-      <span class="info-value">Modded Survival</span>
+      <span class="info-value">Survival</span>
     </div>
 
     <div class="info-row">
       <span class="info-label">Версия сервера</span>
-      <span class="info-value">NEON INDUSTRIES 1.0</span>
-    </div>
-
-    <div class="info-row">
-      <span class="info-label">Сборка</span>
-      <a class="btn" id="modpack-btn" href="https://github.com/w5263808-maker/neon-industries/releases/download/v1.0/NEON_INDUSTRIES_3.3.zip">Скачать сборку</a>
-    </div>
-
-    <div class="info-row">
-      <span class="info-label">Лаунчер <span class="beta">бета</span></span>
-      <a class="btn" href="launcher.html" target="_blank" rel="noopener">Скачать</a>
+      <span class="info-value">26.3 Paper</span>
     </div>
   </section>
 
   <section class="card">
     <h2>О сервере</h2>
-    <p class="about-text">NEON INDUSTRIES: модовый сервер Minecraft на Chromeware. Create можно не ставить. Карта открывается этапами, вход по вайтлисту через Discord.</p>
+    <p class="about-text">NEON INDUSTRIES: сервер Minecraft на Paper 26.3. Моды не нужны, сборка тоже. Карта открывается этапами, вход по вайтлисту через Discord.</p>
 
     <div class="feature">
       <div>
-        <h3>Технологии</h3>
-        <p>Create по желанию: конвейеры и прессы. Поставишь — соберёшь линию, она крутится без тебя.</p>
-      </div>
-    </div>
-
-    <div class="feature">
-      <div>
-        <h3>Кибернетика</h3>
-        <p>Chromeware: протезы и импланты. Стоит дорого.</p>
+        <h3>Без модов</h3>
+        <p>Клиент не нужно дополнять: только Minecraft Java Edition 26.3.</p>
       </div>
     </div>
 
@@ -650,8 +628,8 @@
 
     <div class="feature">
       <div>
-        <h3>Свои фабрики</h3>
-        <p>Строй линию, которая работает без тебя. Остальное уже в игре.</p>
+        <h3>Свои фермы</h3>
+        <p>Фермы и механизмы на редстоуне — как в ванильном Minecraft.</p>
       </div>
     </div>
   </section>
@@ -659,7 +637,7 @@
   <section class="card">
     <h2>Как зайти</h2>
     <ol class="steps">
-      <li>Скачай сборку, кнопка в карточке «Техническая информация».</li>
+      <li>Нужна Minecraft Java Edition 26.3. Сборка и моды не требуются.</li>
       <li>Напиши админу в Discord, чтобы открыли доступ.</li>
       <li>В игре: «Сетевая игра», «Добавить сервер», вставь IP.</li>
     </ol>
@@ -699,315 +677,11 @@
 
   </div>
 
-  <div class="panel" id="panel-mods" role="tabpanel" aria-labelledby="tab-mods" hidden>
-
-  <section class="card">
-    <h2>Скачивание и распаковка</h2>
-    <p class="guide-intro">Скачай <code>NEON_INDUSTRIES_3.3.zip</code> кнопкой «Скачать сборку» на главной. Внутри лежит папка <code>Neon_Industries 3.3</code>, а в ней <code>mods</code>, <code>config</code>, <code>fancymenu_data</code> и <code>icon.png</code>. Ставить моды по одному не нужно.</p>
-    <ol class="steps">
-      <li>Открой карточку «Техническая информация» и нажми «Скачать сборку».</li>
-      <li>Дождись загрузки <code>NEON_INDUSTRIES_3.3.zip</code>. Обычно он лежит в папке «Загрузки».</li>
-      <li>Нажми по архиву правой кнопкой мыши и выбери «Извлечь всё...» (подойдут WinRAR или 7-Zip).</li>
-      <li>Укажи место распаковки и нажми «Извлечь». Появится папка <code>Neon_Industries 3.3</code>.</li>
-    </ol>
-    <p class="guide-note">Сам архив в Minecraft не кидай. Нужны три папки из <code>Neon_Industries 3.3</code>: <code>mods</code>, <code>config</code> и <code>fancymenu_data</code>. Файл <code>icon.png</code> нужен только для иконки профиля в лаунчере.</p>
-  </section>
-
-  <section class="card">
-    <h2>Куда кидать файлы</h2>
-    <p class="guide-intro">Открой игровую папку своего лаунчера и перенеси туда <code>config</code>, <code>fancymenu_data</code> и <code>mods</code> с заменой файлов. Выбери лаунчер:</p>
-
-    <details class="guide-item">
-      <summary>Minecraft Launcher (официальный)</summary>
-      <ol class="steps">
-        <li>Открой лаунчер и перейди во вкладку «Установки» (Installations).</li>
-        <li>Наведи курсор на профиль с загрузчиком NeoForge и нажми иконку папки справа от кнопки «Играть». Если делаешь отдельный каталог: «Настроить» у профиля → поле «Каталог игры» → любая пустая папка.</li>
-        <li>Перетащи в открывшуюся папку <code>config</code>, <code>fancymenu_data</code> и <code>mods</code> с заменой файлов.</li>
-      </ol>
-      <p>Файл <code>icon.png</code> здесь не нужен: в официальном лаунчере иконка ставится вручную в настройках профиля.</p>
-      <p class="guide-paths">Windows: <code>%APPDATA%\.minecraft</code><br>macOS: <code>~/Library/Application Support/minecraft</code><br>Linux: <code>~/.minecraft</code></p>
-    </details>
-
-    <details class="guide-item">
-      <summary>CurseForge App</summary>
-      <ol class="steps">
-        <li>Нажми <b>Create Custom Profile</b> (Создать свой профиль), выбери версию игры и загрузчик.</li>
-        <li>Нажми на три точки у созданного профиля или правой кнопкой мыши и выбери <b>Open Folder</b> (Открыть папку).</li>
-        <li>Перетащи в открывшуюся папку профиля <code>config</code>, <code>fancymenu_data</code> и <code>mods</code> с заменой файлов.</li>
-      </ol>
-      <p>Иконку <code>icon.png</code> можно поставить в настройках профиля: <b>Edit Profile</b> → <b>Change Image</b>.</p>
-      <p class="guide-paths">Windows: <code>C:\Users\&lt;Имя&gt;\curseforge\minecraft\Instances\&lt;Название_профиля&gt;</code><br>macOS: <code>/Users/&lt;Имя&gt;/Documents/curseforge/minecraft/Instances/&lt;Название_профиля&gt;</code><br>Linux: <code>/home/&lt;Имя&gt;/Documents/curseforge/minecraft/Instances/&lt;Название_профиля&gt;</code></p>
-    </details>
-
-    <details class="guide-item">
-      <summary>Modrinth App</summary>
-      <ol class="steps">
-        <li>Нажми <b>+</b> (Create new instance) слева, выбери версию игры и загрузчик.</li>
-        <li>Зайди на страницу созданного профиля, нажми на три точки справа от кнопки запуска и выбери <b>Open folder</b>.</li>
-        <li>Перетащи туда <code>config</code>, <code>fancymenu_data</code> и <code>mods</code> с заменой файлов.</li>
-      </ol>
-      <p>Иконку <code>icon.png</code> можно загрузить в настройках профиля: <b>Options</b> → <b>Edit icon</b>.</p>
-      <p class="guide-paths">Windows: <code>%APPDATA%\ModrinthApp\profiles\&lt;Название_профиля&gt;</code><br>macOS: <code>~/Library/Application Support/ModrinthApp/profiles/&lt;Название_профиля&gt;</code><br>Linux: <code>~/.local/share/ModrinthApp/profiles/&lt;Название_профиля&gt;</code></p>
-    </details>
-
-    <details class="guide-item">
-      <summary>Prism Launcher</summary>
-      <ol class="steps">
-        <li>Нажми <b>Добавить инстанс</b> (Add Instance), выбери версию Minecraft и загрузчик.</li>
-        <li>Выдели созданный инстанс одним кликом и в правом меню нажми <b>Папка</b> (Folder) — откроется папка <code>minecraft</code> или <code>.minecraft</code> внутри инстанса.</li>
-        <li>Прямо в эту папку закинь <code>config</code>, <code>fancymenu_data</code> и <code>mods</code> с заменой файлов.</li>
-      </ol>
-      <p>Чтобы поставить <code>icon.png</code>, нажми на стандартную иконку инстанса в правом меню и выбери файл с диска.</p>
-      <p class="guide-paths">Windows: <code>%APPDATA%\PrismLauncher\instances\&lt;Название&gt;\.minecraft</code><br>macOS: <code>~/Library/Application Support/PrismLauncher/instances/&lt;Название&gt;/minecraft</code><br>Linux: <code>~/.local/share/PrismLauncher/instances/&lt;Название&gt;/.minecraft</code><br>Flatpak: <code>~/.var/app/org.prismlauncher.PrismLauncher/data/PrismLauncher/instances/...</code></p>
-    </details>
-
-    <details class="guide-item">
-      <summary>GDLauncher</summary>
-      <ol class="steps">
-        <li>Нажми <b>+</b> в левом нижнем углу, выбери Vanilla, версию игры и нужный загрузчик.</li>
-        <li>Нажми правой кнопкой мыши по созданному инстансу → <b>Open Folder</b> (Открыть папку).</li>
-        <li>Откроется корень инстанса, где лежат <code>instance.json</code> и папка <code>instance</code>. Зайди внутрь папки <code>instance/</code>.</li>
-        <li>В папку <code>instance/</code> перенеси <code>config</code>, <code>fancymenu_data</code> и <code>mods</code> с заменой файлов.</li>
-      </ol>
-      <p><code>icon.png</code> положи уровнем выше — рядом с <code>instance.json</code>.</p>
-      <p class="guide-paths">Windows: <code>%APPDATA%\gdlauncher_carbon\data\instances\&lt;Название&gt;\instance</code><br>macOS: <code>~/Library/Application Support/gdlauncher_carbon/data/instances/&lt;Название&gt;/instance</code><br>Linux: <code>~/.local/share/gdlauncher_carbon/data/instances/&lt;Название&gt;/instance</code></p>
-    </details>
-
-    <details class="guide-item">
-      <summary>ATLauncher</summary>
-      <ol class="steps">
-        <li>Перейди во вкладку <b>Vanilla Packs</b>, выбери версию игры и загрузчик, нажми <b>Create Instance</b>.</li>
-        <li>Перейди во вкладку <b>Instances</b>, найди свой профиль и нажми кнопку <b>Open Folder</b>.</li>
-        <li>В открывшуюся папку кидай <code>config</code>, <code>fancymenu_data</code> и <code>mods</code> с заменой файлов.</li>
-      </ol>
-      <p>Для иконки нажми <b>Edit Instance</b> → <b>Change Image</b> в самом лаунчере.</p>
-      <p class="guide-paths">Windows: <code>%APPDATA%\ATLauncher\instances\&lt;Название&gt;</code><br>macOS и Linux: зависит от того, куда распакован сам лаунчер — внутри его папки лежит <code>instances/&lt;Название&gt;</code>.</p>
-    </details>
-
-    <details class="guide-item">
-      <summary>SKlauncher</summary>
-      <ol class="steps">
-        <li>Зайди в <b>Менеджер установок</b> (Installation Manager), создай профиль с нужной версией и загрузчиком.</li>
-        <li>В настройках профиля поставь галочку <b>Use separate instance folder</b> (Использовать отдельную папку), чтобы сборка не смешалась с другими версиями игры.</li>
-        <li>Нажми правой кнопкой мыши по созданному профилю → <b>Open installation directory</b> (Открыть папку установки).</li>
-        <li>В открывшуюся папку закинь <code>config</code>, <code>fancymenu_data</code> и <code>mods</code> с заменой файлов.</li>
-      </ol>
-      <p class="guide-paths">Windows: <code>%APPDATA%\.minecraft\instances\&lt;Название&gt;</code><br>macOS: <code>~/Library/Application Support/minecraft/instances/&lt;Название&gt;</code><br>Linux: <code>~/.minecraft/instances/&lt;Название&gt;</code></p>
-    </details>
-
-    <details class="guide-item">
-      <summary>Legacy Launcher (бывший TL Legacy)</summary>
-      <ol class="steps">
-        <li>В главном окне лаунчера нажми иконку шестерёнки (Настройки) → <b>Настройки лаунчера и игры</b> → вкладка <b>Minecraft</b>.</li>
-        <li>В пункте <b>Разделять папки</b> выбери «Отдельная папка для каждой версии». Без этого моды смешаются с другими сборками.</li>
-        <li>Выбери в списке версий нужный NeoForge, запусти его один раз до главного меню и закрой игру.</li>
-        <li>Нажми иконку папки в главном меню лаунчера. Если включено разделение папок, зайди в <code>home/&lt;Название_версии&gt;</code>.</li>
-        <li>Туда закинь <code>config</code>, <code>fancymenu_data</code> и <code>mods</code> с заменой файлов.</li>
-      </ol>
-      <p class="guide-paths">Windows: <code>%APPDATA%\.minecraft\home\&lt;Версия&gt;</code><br>macOS: <code>~/Library/Application Support/minecraft/home/&lt;Версия&gt;</code><br>Linux: <code>~/.minecraft/home/&lt;Версия&gt;</code></p>
-    </details>
-
-    <details class="guide-item">
-      <summary>TLauncher</summary>
-      <ol class="steps">
-        <li>В главном меню нажми иконку шестерёнки в правом нижнем углу → <b>Настройки</b>.</li>
-        <li>Поставь галочку <b>«Отдельная папка для каждой версии»</b> и сохрани. Без этого сборка сломает другие моды.</li>
-        <li>Выбери в списке версий нужный загрузчик NeoForge, нажми <b>Войти в игру</b>, дождись главного меню и закрой игру.</li>
-        <li>Нажми иконку папки в правом нижнем углу → зайди в <code>versions</code> → в папку с названием твоей версии.</li>
-        <li>Внутрь этой папки перетащи <code>config</code>, <code>fancymenu_data</code> и <code>mods</code> с заменой файлов.</li>
-      </ol>
-      <p class="guide-paths">Windows: <code>%APPDATA%\.minecraft\versions\&lt;Название_версии&gt;</code><br>macOS: <code>~/Library/Application Support/minecraft/versions/&lt;Название_версии&gt;</code><br>Linux: <code>~/.minecraft/versions/&lt;Название_версии&gt;</code></p>
-    </details>
-  </section>
-
-  <section class="card">
-    <h2>Проверь перед запуском</h2>
-    <ol class="steps">
-      <li>В папке <code>mods</code> лежат <code>.jar</code> из <code>Neon_Industries 3.3/mods</code>, без вложенной <code>mods/mods</code>.</li>
-      <li>Папки <code>config</code> и <code>fancymenu_data</code> лежат рядом с <code>mods</code>, а не внутри неё.</li>
-      <li>На вопрос о замене файлов ответил «Да» — иначе останутся старые настройки.</li>
-    </ol>
-    <pre class="tree">.minecraft или папка инстанса
-   ├── config
-   ├── fancymenu_data
-   └── mods
-       ├── create.jar
-       └── остальные моды...</pre>
-    <p class="guide-note">Вложенная папка <code>mods/mods</code> — ошибка: моды из неё игра не увидит.</p>
-  </section>
-
-  <section class="card">
-    <h2>Запуск NEON INDUSTRIES</h2>
-    <ol class="steps">
-      <li>Открой лаунчер и выбери профиль Minecraft 1.21.1 с NeoForge.</li>
-      <li>Проверь, что в настройках выбрана Java 21.</li>
-      <li>Нажми «Играть» и дождись главного меню.</li>
-      <li>«Сетевая игра» → «Добавить сервер» → вставь <code>neon-industries.mcsh.gg</code>.</li>
-    </ol>
-  </section>
-
-  <section class="card">
-    <h2>Если возникла ошибка</h2>
-
-    <details class="guide-item">
-      <summary>Игра вылетает при запуске</summary>
-      <p>Проверь, что профиль собран на NeoForge 1.21.1 и Java 21, а папки <code>mods</code>, <code>config</code> и <code>fancymenu_data</code> перенесены целиком.</p>
-    </details>
-
-    <details class="guide-item">
-      <summary>Не удаётся зайти на сервер</summary>
-      <p>Проверь IP <code>neon-industries.mcsh.gg</code> и доступ: он открывается через админа в Discord.</p>
-    </details>
-
-    <details class="guide-item">
-      <summary>В меню нет модов</summary>
-      <p>Файлы лежат во вложенной папке <code>mods/mods</code>. Перенеси <code>.jar</code> на уровень выше, прямо в <code>mods</code>.</p>
-    </details>
-
-    <details class="guide-item">
-      <summary>Папки mods нет</summary>
-      <p>Создай папку <code>mods</code>, название только маленькими буквами.</p>
-    </details>
-
-    <details class="guide-item">
-      <summary>Меню и настройки не такие, как на скриншотах</summary>
-      <p>Не перенесены <code>config</code> и <code>fancymenu_data</code>. Они кладутся рядом с <code>mods</code>, а не внутрь неё.</p>
-    </details>
-  </section>
-
-  <section class="card">
-    <h2>Технические требования</h2>
-
-    <div class="info-row">
-      <span class="info-label">Minecraft Java Edition</span>
-      <span class="info-value">1.21.1</span>
-    </div>
-
-    <div class="info-row">
-      <span class="info-label">Mod Loader</span>
-      <span class="info-value">NeoForge</span>
-    </div>
-
-    <div class="info-row">
-      <span class="info-label">Java</span>
-      <span class="info-value">21</span>
-    </div>
-
-    <div class="info-row">
-      <span class="info-label">Сборка</span>
-      <span class="info-value">NEON INDUSTRIES</span>
-    </div>
-
-    <div class="info-row">
-      <span class="info-label">Файлы модов</span>
-      <span class="info-value">.jar</span>
-    </div>
-
-    <p class="guide-note">При возникновении проблем обращайтесь к администрации сервера в Discord (ссылка на главной).</p>
-  </section>
-
-  </div>
-
   <div class="panel" id="panel-rules" role="tabpanel" aria-labelledby="tab-rules" hidden>
 
   <div class="rule-tools">
     <input class="rule-search" id="rules-search" type="search" placeholder="Поиск по правилам" aria-label="Поиск по правилам" autocomplete="off">
   </div>
-
-  <section class="card rules-doc rule-mc">
-    <details open>
-      <summary>
-      <span class="rule-badge" aria-hidden="true">
-        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12v9M12 12l8-4.5M12 12L4 7.5"/></svg>
-      </span>
-      Minecraft
-        <svg class="rule-chevron" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
-      </summary>
-      <div class="rule-body">
-
-    <h3>1. Постройки и приваты</h3>
-    <ul class="rules-text">
-      <li><span>1.1</span>Запрещено разрушать, ломать, изменять и заменять чужие постройки, а также красть из них вещи, даже если они не приватные.</li>
-      <li><span>1.2</span>Запрещено строить внутри чужих построек и в радиусе 50 блоков от них без разрешения владельца. Разрешение должно быть однозначным (в чате или в Discord).</li>
-      <li><span>1.3</span>Запрещено ломать приваты, обходить их через баги, лаву, воду, поршни, TNT и т.п.</li>
-      <li><span>1.4</span>Запрещено загрязнять чужую территорию: лава, вода, мусорные блоки, спавнеры, фермы мобов.</li>
-      <li><span>1.5</span>Если постройка заброшена, нужно подать заявку администрации. Самовольно её не трогать.</li>
-      <li><span>1.6</span>Запрещены лаг-машины, дюпы и использование багов. О найденном баге нужно сообщить администрации.</li>
-    </ul>
-
-    <h3>2. PvP и убийства</h3>
-    <ul class="rules-text">
-      <li><span>2.1</span>Убийство игрока допустимо только с его согласия (дуэль, ивент) или в зоне, где PvP разрешён.</li>
-      <li><span>2.2</span>Систематическое убийство одних и тех же игроков, а также спавнкилл, ловушки и убийство новичков запрещены.</li>
-      <li><span>2.3</span>Запрещено красть или уничтожать выпавшие после смерти вещи другого игрока.</li>
-    </ul>
-
-    <h3>3. Общение и поведение</h3>
-    <ul class="rules-text">
-      <li><span>3.1</span>Оскорбления, унижения, угрозы, травля, национализм, дискриминация запрещены в игре и в Discord.</li>
-      <li><span>3.2</span>Запрещены спам, флуд, капс, реклама других серверов и проектов.</li>
-      <li><span>3.3</span>Запрещены обман и мошенничество при обмене и торговле.</li>
-      <li><span>3.4</span>Запрещено провоцировать других игроков на конфликт.</li>
-      <li><span>3.5</span>Конфликты решаются через администрацию. Самосуд запрещён.</li>
-    </ul>
-
-    <h3>4. Читы и моды</h3>
-    <ul class="rules-text">
-      <li><span>4.1</span>Запрещены читы, X-Ray, автокликеры, макросы с преимуществом и любые клиентские моды, дающие несправедливое преимущество.</li>
-      <li><span>4.2</span>Разрешены только моды, одобренные администрацией (карты, шейдеры, оптимизация и т.п.).</li>
-      <li><span>4.3</span>Запрещено использовать несколько аккаунтов для обхода наказаний или получения преимуществ.</li>
-    </ul>
-
-    <h3>5. Наказания игроков</h3>
-    <div class="table-wrap">
-      <table class="rules-table">
-        <thead>
-          <tr><th>Нарушение</th><th>Первый раз</th><th>Повтор</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>Оскорбления, спам</td><td data-label="Первый раз">Мут 1 день</td><td data-label="Повтор">Мут 7 дней, затем бан</td></tr>
-          <tr><td>Убийства игроков</td><td data-label="Первый раз">Предупреждение + возврат вещей</td><td data-label="Повтор">Бан 3 дня, затем 14 дней</td></tr>
-          <tr><td>Постройка рядом без разрешения</td><td data-label="Первый раз">Снос + предупреждение</td><td data-label="Повтор">Бан 3 дня</td></tr>
-          <tr><td>Грифинг, кража</td><td data-label="Первый раз">Откат + бан 14 дней</td><td data-label="Повтор">Перманентный бан</td></tr>
-          <tr><td>Читы, дюп, обход бана</td><td data-label="Первый раз">Перманентный бан</td><td data-label="Повтор">—</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="rule-note">Администрация может ужесточить наказание в зависимости от тяжести нарушения. Весь ущерб по возможности откатывается.</p>
-
-    <div class="rule-part">
-      <h3>Правила для администрации</h3>
-      <p class="rule-note">Администратор отвечает строже, чем обычный игрок: его проступки наказываются в 2 раза жёстче.</p>
-      <ul class="rules">
-        <li>Запрещено использовать права администратора для личной выгоды (вещи, ресурсы, телепорты, creative в личных целях).</li>
-        <li>Запрещено разрушать, изменять или копировать постройки игроков без решения администрации и записи в логе.</li>
-        <li>Запрещено выдавать вещи, привилегии и ресурсы себе, друзьям или за плату.</li>
-        <li>Запрещено наказывать игроков без доказательств (скриншот, запись, логи CoreProtect) и по личной неприязни.</li>
-        <li>Запрещено оскорблять игроков и участвовать в конфликтах. Администратор должен сохранять нейтралитет.</li>
-        <li>Запрещено разглашать личные данные игроков, IP, переписки и внутренние обсуждения.</li>
-        <li>Запрещено передавать доступ к аккаунту и консоли другим лицам.</li>
-        <li>Все наказания и откаты нужно фиксировать (кто, кого, за что, когда).</li>
-        <li>Если у администратора конфликт интересов, он передаёт дело другому админу.</li>
-      </ul>
-
-      <h4>Наказания администраторов</h4>
-      <div class="table-wrap">
-        <table class="rules-table">
-          <thead>
-            <tr><th>Нарушение</th><th>Наказание</th></tr>
-          </thead>
-          <tbody>
-            <tr><td>Оскорбления, необоснованный мут/бан</td><td data-label="Наказание">Предупреждение, затем снятие с должности</td></tr>
-            <tr><td>Нарушение правил игроков (убийства, постройки и т.п.)</td><td data-label="Наказание">Наказание ×2 и понижение</td></tr>
-            <tr><td>Злоупотребление правами, выдача вещей</td><td data-label="Наказание">Снятие с должности + откат + бан</td></tr>
-            <tr><td>Грифинг, кража, слив данных, передача доступа</td><td data-label="Наказание">Перманентный бан без обжалования</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-      </div>
-    </details>
-  </section>
 
   <section class="card rules-doc rule-discord">
     <details open>
@@ -1015,24 +689,62 @@
       <span class="rule-badge" aria-hidden="true">
         <svg viewBox="0 0 24 24" width="16" height="16" fill="#fff"><path d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.865-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.058a.082.082 0 0 0 .031.056 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.291.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
       </span>
-      Discord
+      Правила Discord
         <svg class="rule-chevron" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
       </summary>
       <div class="rule-body">
 
-    <ol class="rules">
-      <li>Уважайте всех участников. Оскорбления, травля, дискриминация запрещены.</li>
-      <li>Запрещены спам, флуд, реклама, ссылки на сторонние серверы без разрешения.</li>
-      <li>Запрещён контент 18+, шок-контент, пиратство, читы и вредоносные ссылки.</li>
-      <li>Пишите в нужных каналах. Жалобы подавать только в канал или тикет жалоб с доказательствами.</li>
-      <li>Запрещены деанон, публикация личных данных и слив переписок.</li>
-      <li>Нельзя выдавать себя за администрацию.</li>
-      <li>Не оспаривайте решения администрации в общих каналах, для этого есть тикеты.</li>
-    </ol>
-    <p class="rule-note">Наказания: предупреждение → мут → бан. За угрозы, слив данных и вредоносные ссылки — сразу бан.</p>
+    <h3>⚪ 1. Общение</h3>
+    <ul class="rules-text">
+      <li><span>1.1</span>Мат разрешён, но запрещено использовать его для оскорбления, унижения или травли других участников.</li>
+      <li><span>1.2</span>Запрещены оскорбления, травля и токсичное поведение по отношению к участникам.</li>
+      <li><span>1.3</span>Запрещены оскорбления и дискриминация по признакам расы, национальности, религии, семьи и политических взглядов.</li>
+      <li><span>1.4</span>Запрещено намеренно провоцировать конфликты, разжигать ссоры и устраивать длительные споры, мешающие общению.</li>
+    </ul>
+
+    <h3>🟥 2. Контент</h3>
+    <ul class="rules-text">
+      <li><span>2.1</span>Запрещён NSFW-контент, включая порнографию, откровенные сексуальные материалы и шок-контент.</li>
+      <li><span>2.2</span>Запрещено распространять личную информацию других людей без согласия (адреса, телефоны, личные данные, приватные переписки и т.д.).</li>
+      <li><span>2.3</span>Запрещено намеренно распространять заведомо ложную информацию, клевету и ложные обвинения в адрес участников.</li>
+      <li><span>2.4</span>Запрещено публиковать вредоносный контент (вирусы, вредоносные ссылки/файлы, эксплойты и т.д.).</li>
+    </ul>
+
+    <h3>💬 3. Поведение в чате</h3>
+    <ul class="rules-text">
+      <li><span>3.1</span>Запрещены флуд, спам и чрезмерный CAPS LOCK, мешающие общению.</li>
+      <li><span>3.2</span>Запрещено намеренно писать с чередованием заглавных и строчных букв («ПрИмЕр ТаКоГо ТеКсТа»).</li>
+      <li><span>3.3</span>Запрещён продолжительный оффтоп, не относящийся к тематике канала.</li>
+      <li><span>3.4</span>Запрещено без причины массово упоминать участников/администрацию и злоупотреблять уведомлениями.</li>
+    </ul>
+
+    <h3>📛 4. Аккаунт и безопасность</h3>
+    <ul class="rules-text">
+      <li><span>4.1</span>Запрещено использовать более одного аккаунта на сервере без разрешения администрации.</li>
+      <li><span>4.2</span>Запрещено выдавать себя за другого человека (ник, аватар, личность и т.д.).</li>
+      <li><span>4.3</span>Запрещены продажа/покупка аккаунтов, мошенничество и попытки обмана участников.</li>
+      <li><span>4.4</span>Запрещено обходить наказания через другие аккаунты или иными способами.</li>
+    </ul>
+
+    <h3>🆖 5. Сервер и администрация</h3>
+    <ul class="rules-text">
+      <li><span>5.1</span>Запрещены реклама и пиар сторонних проектов, серверов и ресурсов без разрешения администрации.</li>
+      <li><span>5.2</span>Запрещено без необходимости массово упоминать администрацию/её участников (обращения за помощью и жалобы не запрещены).</li>
+      <li><span>5.3</span>Запрещено создавать тикеты ради спама, троллинга, ложных обращений или засорения поддержки.</li>
+      <li><span>5.4</span>Запрещены действия, направленные на нарушение работы сервера или вред ему, включая рейды, спам-атаки и срыв работы.</li>
+    </ul>
+
+    <h3>📌 Дополнительная информация</h3>
+    <ul class="rules-text rules-plain">
+      <li>Незнание правил не освобождает от ответственности.</li>
+      <li>Наказание назначается с учётом серьёзности и повторяемости нарушения.</li>
+      <li>Участники могут обратиться к администрации за уточнением правил или обжалованием.</li>
+      <li>При выдаче наказания администрация должна указать конкретный пункт нарушенных правил.</li>
+    </ul>
       </div>
     </details>
   </section>
+
   <p class="rules-empty" id="rules-empty" hidden>Ничего не найдено. Попробуй другое слово.</p>
 
   </div>
@@ -1121,7 +833,7 @@
     var ind = nav.querySelector('.tab-ind');
     var menu = document.getElementById('menu-view');
     var site = document.getElementById('site');
-    var ids = ['main', 'mods', 'rules'];
+    var ids = ['main', 'rules'];
 
     function place() {
       var cur = buttons.filter(function (b) { return b.getAttribute('aria-selected') === 'true'; })[0];
